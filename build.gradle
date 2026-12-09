@@ -550,6 +550,11 @@ tasks.register('runTest000', JavaExec) {
     description = 'Runs the native code in Jolt.test000().'
     mainClass = 'testjoltjni.TestUtils'
 }
+tasks.register('usageSmokeTestAll', JavaExec) {
+    args '--help'
+    description = 'Prints the usage message for SmokeTestAll.'
+    mainClass = 'testjoltjni.app.samples.SmokeTestAll'
+}
 
 tasks.withType(JavaExec).configureEach { // Java runtime options:
     classpath sourceSets.test.runtimeClasspath
