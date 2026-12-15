@@ -33,7 +33,7 @@ jobs:
           java-version: '21'
       - uses: actions/checkout@v7
       - uses: gradle/actions/setup-gradle@v6
-      - uses: humbletim/setup-vulkan-sdk@v1.2.1
+      - uses: stephengold/setup-vulkan-sdk@a8427448f38c3deda78888fec96f76bdac1dd901
         with:
           vulkan-components: Vulkan-Headers
           vulkan-query-version: 1.4.363.1
@@ -68,7 +68,7 @@ jobs:
           java-version: '21'
       - uses: actions/checkout@v7
       - uses: gradle/actions/setup-gradle@v6
-      - uses: humbletim/setup-vulkan-sdk@v1.2.1
+      - uses: stephengold/setup-vulkan-sdk@a8427448f38c3deda78888fec96f76bdac1dd901
         with:
           vulkan-components: Vulkan-Headers
           vulkan-query-version: 1.4.363.1
