@@ -22,6 +22,7 @@ SOFTWARE.
 package com.github.stephengold.joltjni;
 
 import com.github.stephengold.joltjni.readonly.ConstBodyCreationSettings;
+import com.github.stephengold.joltjni.readonly.ConstBodyManagerDrawSettings;
 import com.github.stephengold.joltjni.readonly.ConstBroadPhaseLayerInterface;
 import com.github.stephengold.joltjni.readonly.ConstPhysicsSettings;
 
@@ -125,10 +126,10 @@ public class BodyManager extends NonCopyable {
      * unaffected)
      * @param renderer the renderer to use (not {@code null})
      */
-    public void draw(BodyManagerDrawSettings drawSettings,
+    public void draw(ConstBodyManagerDrawSettings drawSettings,
             ConstPhysicsSettings physicsSettings, DebugRenderer renderer) {
         long managerVa = va();
-        long drawSettingsVa = drawSettings.va();
+        long drawSettingsVa = drawSettings.targetVa();
         long physicsSettingsVa = physicsSettings.targetVa();
         long rendererVa = renderer.va();
         draw(managerVa, drawSettingsVa, physicsSettingsVa, rendererVa);

@@ -25,6 +25,7 @@ import com.github.stephengold.joltjni.enumerate.EBodyType;
 import com.github.stephengold.joltjni.enumerate.EStateRecorderState;
 import com.github.stephengold.joltjni.readonly.ConstBodyLockInterfaceLocking;
 import com.github.stephengold.joltjni.readonly.ConstBodyLockInterfaceNoLock;
+import com.github.stephengold.joltjni.readonly.ConstBodyManagerDrawSettings;
 import com.github.stephengold.joltjni.readonly.ConstBroadPhaseLayerInterface;
 import com.github.stephengold.joltjni.readonly.ConstBroadPhaseQuery;
 import com.github.stephengold.joltjni.readonly.ConstConstraint;
@@ -199,9 +200,9 @@ public class PhysicsSystem extends NonCopyable implements ConstPhysicsSystem {
      * @param renderer the renderer to use (not {@code null})
      */
     public void drawBodies(
-            BodyManagerDrawSettings settings, DebugRenderer renderer) {
+            ConstBodyManagerDrawSettings settings, DebugRenderer renderer) {
         long systemVa = va();
-        long settingsVa = settings.va();
+        long settingsVa = settings.targetVa();
         long rendererVa = renderer.va();
         drawBodies(systemVa, settingsVa, rendererVa);
     }
