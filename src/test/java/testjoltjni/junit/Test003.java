@@ -26,6 +26,7 @@ import com.github.stephengold.joltjni.AaBoxCast;
 import com.github.stephengold.joltjni.BodyCreationSettings;
 import com.github.stephengold.joltjni.BodyFilter;
 import com.github.stephengold.joltjni.BodyIdArray;
+import com.github.stephengold.joltjni.BodyManagerDrawSettings;
 import com.github.stephengold.joltjni.BoxShape;
 import com.github.stephengold.joltjni.BoxShapeSettings;
 import com.github.stephengold.joltjni.BroadPhaseLayerFilter;
@@ -61,9 +62,12 @@ import com.github.stephengold.joltjni.enumerate.EFilterMode;
 import com.github.stephengold.joltjni.enumerate.EMotionQuality;
 import com.github.stephengold.joltjni.enumerate.EMotionType;
 import com.github.stephengold.joltjni.enumerate.EOverrideMassProperties;
+import com.github.stephengold.joltjni.enumerate.EShapeColor;
+import com.github.stephengold.joltjni.enumerate.ESoftBodyConstraintColor;
 import com.github.stephengold.joltjni.enumerate.ESpringMode;
 import com.github.stephengold.joltjni.readonly.ConstAaBox;
 import com.github.stephengold.joltjni.readonly.ConstBodyCreationSettings;
+import com.github.stephengold.joltjni.readonly.ConstBodyManagerDrawSettings;
 import com.github.stephengold.joltjni.readonly.ConstBoxShapeSettings;
 import com.github.stephengold.joltjni.readonly.ConstConnectedConstraint;
 import com.github.stephengold.joltjni.readonly.ConstContactSettings;
@@ -125,6 +129,9 @@ public class Test003 {
         doAaBoxCast();
         doBodyCreationSettings();
         doBodyIdArray();
+        if (Jolt.implementsDebugRendering()) {
+            doBodyManagerDrawSettings();
+        }
         doConnectedConstraint();
         doContactListenerList();
         doContactSettings();
@@ -419,6 +426,23 @@ public class Test003 {
             TestUtils.testClose(bodyIdArray);
         }
 
+        System.gc();
+    }
+
+    /**
+     * Test the {@code BodyManagerDrawSettings} class.
+     */
+    private static void doBodyManagerDrawSettings() {
+        BodyManagerDrawSettings settings = new BodyManagerDrawSettings();
+        testBmdsDefaults(settings);
+
+        BodyManagerDrawSettings copy = new BodyManagerDrawSettings(settings);
+        testBmdsSetters(settings);
+        testBmdsDefaults(copy);
+        settings.set(copy);
+        testBmdsDefaults(settings);
+
+        TestUtils.testClose(copy, settings);
         System.gc();
     }
 
@@ -783,6 +807,146 @@ public class Test003 {
         Assert.assertEquals(20L, bcs.getUserData());
 
         TestUtils.testClose(group, filter);
+    }
+
+    /**
+     * Test the getters and defaults of the specified
+     * {@code BodyManagerDrawSettings}.
+     *
+     * @param bmds the settings to test (not {@code null}, unaffected)
+     */
+    private static void testBmdsDefaults(ConstBodyManagerDrawSettings bmds) {
+        Assert.assertTrue(bmds.hasAssignedNativeObject());
+        Assert.assertTrue(bmds.ownsNativeObject());
+
+        Assert.assertFalse(bmds.getDrawBoundingBox());
+        Assert.assertFalse(bmds.getDrawCenterOfMassTransform());
+        Assert.assertFalse(bmds.getDrawGetSupportFunction());
+        Assert.assertFalse(bmds.getDrawGetSupportingFace());
+        Assert.assertFalse(bmds.getDrawMassAndInertia());
+        Assert.assertTrue(bmds.getDrawShape());
+        Assert.assertEquals(EShapeColor.MotionTypeColor,
+                bmds.getDrawShapeColor());
+        Assert.assertFalse(bmds.getDrawShapeWireframe());
+        Assert.assertFalse(bmds.getDrawSleepStats());
+        Assert.assertFalse(bmds.getDrawSoftBodyBendConstraints());
+        Assert.assertEquals(ESoftBodyConstraintColor.ConstraintType,
+                bmds.getDrawSoftBodyConstraintColor());
+        Assert.assertFalse(bmds.getDrawSoftBodyEdgeConstraints());
+        Assert.assertFalse(bmds.getDrawSoftBodyLraConstraints());
+        Assert.assertFalse(bmds.getDrawSoftBodyPredictedBounds());
+        Assert.assertFalse(bmds.getDrawSoftBodyRodBendTwistConstraints());
+        Assert.assertFalse(bmds.getDrawSoftBodyRods());
+        Assert.assertFalse(bmds.getDrawSoftBodyRodStates());
+        Assert.assertFalse(bmds.getDrawSoftBodySkinConstraints());
+        Assert.assertFalse(bmds.getDrawSoftBodyVertexVelocities());
+        Assert.assertFalse(bmds.getDrawSoftBodyVertices());
+        Assert.assertFalse(bmds.getDrawSoftBodyVolumeConstraints());
+        Assert.assertFalse(bmds.getDrawSupportDirection());
+        Assert.assertFalse(bmds.getDrawVelocity());
+        Assert.assertFalse(bmds.getDrawWorldTransform());
+    }
+
+    /**
+     * Test the setters of the specified {@code BodyManagerDrawSettings}.
+     *
+     * @param bmds the settings to test (not {@code null}, modified)
+     */
+    private static void testBmdsSetters(BodyManagerDrawSettings bmds) {
+        bmds.setDrawBoundingBox(true);
+        Assert.assertTrue(bmds.getDrawBoundingBox());
+        bmds.setDrawBoundingBox(false);
+
+        bmds.setDrawCenterOfMassTransform(true);
+        Assert.assertTrue(bmds.getDrawCenterOfMassTransform());
+        bmds.setDrawCenterOfMassTransform(false);
+
+        bmds.setDrawGetSupportFunction(true);
+        Assert.assertTrue(bmds.getDrawGetSupportFunction());
+        bmds.setDrawGetSupportFunction(false);
+
+        bmds.setDrawGetSupportingFace(true);
+        Assert.assertTrue(bmds.getDrawGetSupportingFace());
+        bmds.setDrawGetSupportingFace(false);
+
+        bmds.setDrawMassAndInertia(true);
+        Assert.assertTrue(bmds.getDrawMassAndInertia());
+        bmds.setDrawMassAndInertia(false);
+
+        bmds.setDrawShape(false);
+        Assert.assertFalse(bmds.getDrawShape());
+
+        bmds.setDrawShapeColor(EShapeColor.IslandColor);
+        Assert.assertEquals(EShapeColor.IslandColor,
+                bmds.getDrawShapeColor());
+
+        bmds.setDrawShapeWireframe(true);
+        Assert.assertTrue(bmds.getDrawShapeWireframe());
+        bmds.setDrawShapeWireframe(false);
+
+        bmds.setDrawSleepStats(true);
+        Assert.assertTrue(bmds.getDrawSleepStats());
+        bmds.setDrawSleepStats(false);
+
+        bmds.setDrawSoftBodyBendConstraints(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyBendConstraints());
+        bmds.setDrawSoftBodyBendConstraints(false);
+
+        bmds.setDrawSoftBodyConstraintColor(
+                ESoftBodyConstraintColor.ConstraintOrder);
+        Assert.assertEquals(ESoftBodyConstraintColor.ConstraintOrder,
+                bmds.getDrawSoftBodyConstraintColor());
+
+        bmds.setDrawSoftBodyEdgeConstraints(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyEdgeConstraints());
+        bmds.setDrawSoftBodyEdgeConstraints(false);
+
+        bmds.setDrawSoftBodyLraConstraints(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyLraConstraints());
+        bmds.setDrawSoftBodyLraConstraints(false);
+
+        bmds.setDrawSoftBodyPredictedBounds(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyPredictedBounds());
+        bmds.setDrawSoftBodyPredictedBounds(false);
+
+        bmds.setDrawSoftBodyRodBendTwistConstraints(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyRodBendTwistConstraints());
+        bmds.setDrawSoftBodyRodBendTwistConstraints(false);
+
+        bmds.setDrawSoftBodyRods(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyRods());
+        bmds.setDrawSoftBodyRods(false);
+
+        bmds.setDrawSoftBodyRodStates(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyRodStates());
+        bmds.setDrawSoftBodyRodStates(false);
+
+        bmds.setDrawSoftBodySkinConstraints(true);
+        Assert.assertTrue(bmds.getDrawSoftBodySkinConstraints());
+        bmds.setDrawSoftBodySkinConstraints(false);
+
+        bmds.setDrawSoftBodyVertexVelocities(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyVertexVelocities());
+        bmds.setDrawSoftBodyVertexVelocities(false);
+
+        bmds.setDrawSoftBodyVertices(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyVertices());
+        bmds.setDrawSoftBodyVertices(false);
+
+        bmds.setDrawSoftBodyVolumeConstraints(true);
+        Assert.assertTrue(bmds.getDrawSoftBodyVolumeConstraints());
+        bmds.setDrawSoftBodyVertices(false);
+
+        bmds.setDrawSupportDirection(true);
+        Assert.assertTrue(bmds.getDrawSupportDirection());
+        bmds.setDrawSoftBodyVertices(false);
+
+        bmds.setDrawVelocity(true);
+        Assert.assertTrue(bmds.getDrawVelocity());
+        bmds.setDrawSoftBodyVertices(false);
+
+        bmds.setDrawWorldTransform(true);
+        Assert.assertTrue(bmds.getDrawWorldTransform());
     }
 
     /**
