@@ -32,7 +32,7 @@ import com.github.stephengold.joltjni.enumerate.ERenderStrandColor;
 public interface ConstDrawSettings extends ConstJoltPhysicsObject {
     /**
      * Test whether to visualize vertex angular velocities. The settings are
-     * unaffected. (native attribute: mDrawAngularVelocity)
+     * unaffected.
      *
      * @return {@code true} if enabled, otherwise {@code false}
      */

@@ -22,7 +22,8 @@ SOFTWARE.
 package com.github.stephengold.joltjni.enumerate;
 
 /**
- * Enumerate ways to color collision shapes.
+ * Enumerate ways to color collision shapes. (native type:
+ * BodyManager::EShapeColor)
  *
  * @author Stephen Gold sgold@sonic.net
  */

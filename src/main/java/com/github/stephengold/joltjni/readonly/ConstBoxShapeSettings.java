@@ -45,8 +45,7 @@ public interface ConstBoxShapeSettings extends ConstConvexShapeSettings {
     Vec3 getHalfExtent();
 
     /**
-     * Copy the extent of the box. The settings are unaffected. (native
-     * attribute: mHalfExtent)
+     * Copy the extent of the box. The settings are unaffected.
      *
      * @param storeResult storage for the half extents (not {@code null},
      * modified)

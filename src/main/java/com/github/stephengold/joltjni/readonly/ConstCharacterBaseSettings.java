@@ -71,8 +71,7 @@ public interface ConstCharacterBaseSettings extends ConstJoltPhysicsObject {
     Plane getSupportingVolume();
 
     /**
-     * Copy the supporting volume. The settings are unaffected. (native
-     * attribute: mSupportingVolume)
+     * Copy the supporting volume. The settings are unaffected.
      *
      * @param storeResult storage for the plane (not {@code null}, modified)
      */

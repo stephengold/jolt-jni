@@ -52,7 +52,6 @@ public interface ConstSoftBodyCreationSettings extends ConstJoltPhysicsObject {
 
     /**
      * Test whether faces will be double-sided. The settings are unaffected.
-     * (native member: mFacesDoubleSided)
      *
      * @return {@code true} if double-sided, otherwise {@code false}
      */

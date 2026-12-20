@@ -76,7 +76,7 @@ public interface ConstConstraint extends ConstJoltPhysicsObject {
     /**
      * Return the constraint's subtype. The constraint is unaffected.
      *
-     * @return an enum value (not {@code {@code null}})
+     * @return an enum value (not {@code null})
      */
     EConstraintSubType getSubType();
 
