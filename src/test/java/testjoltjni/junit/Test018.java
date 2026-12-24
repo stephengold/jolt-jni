@@ -35,6 +35,7 @@ import com.github.stephengold.joltjni.enumerate.EBackFaceMode;
 import com.github.stephengold.joltjni.enumerate.ECollectFacesMode;
 import com.github.stephengold.joltjni.readonly.ConstCollideSettingsBase;
 import com.github.stephengold.joltjni.readonly.ConstCollideShapeSettings;
+import com.github.stephengold.joltjni.readonly.ConstCollisionEstimationResult;
 import com.github.stephengold.joltjni.readonly.ConstCollisionGroup;
 import com.github.stephengold.joltjni.readonly.ConstGroupFilter;
 import com.github.stephengold.joltjni.readonly.ConstRayCastSettings;
@@ -96,7 +97,8 @@ public class Test018 {
         CollisionEstimationResult est = new CollisionEstimationResult();
 
         testCerDefaults(est);
-        CollisionEstimationResult copy = new CollisionEstimationResult(est);
+        ConstCollisionEstimationResult copy
+                = new CollisionEstimationResult(est);
         testCerSetters(est);
         testCerDefaults(copy);
         est.set(copy);
@@ -206,7 +208,7 @@ public class Test018 {
      *
      * @param est the settings to test (not {@code null}, unaffected)
      */
-    private static void testCerDefaults(CollisionEstimationResult est) {
+    private static void testCerDefaults(ConstCollisionEstimationResult est) {
         Assert.assertEquals(0, est.countContactImpulses());
         Assert.assertEquals(0f, est.getAngularFrictionImpulse(), 0f);
         TestUtils.assertEquals(0f, 0f, 0f, est.getAngularVelocity1(), 0f);

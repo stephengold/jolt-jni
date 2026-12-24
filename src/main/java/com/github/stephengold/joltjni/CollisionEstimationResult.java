@@ -21,6 +21,7 @@ SOFTWARE.
  */
 package com.github.stephengold.joltjni;
 
+import com.github.stephengold.joltjni.readonly.ConstCollisionEstimationResult;
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
 import java.nio.FloatBuffer;
 
@@ -30,7 +31,9 @@ import java.nio.FloatBuffer;
  *
  * @author Stephen Gold sgold@sonic.net
  */
-public class CollisionEstimationResult extends JoltPhysicsObject {
+public class CollisionEstimationResult
+        extends JoltPhysicsObject
+        implements ConstCollisionEstimationResult {
     // *************************************************************************
     // constructors
 
@@ -47,8 +50,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      *
      * @param original the estimate to copy (not {@code null}, unaffected)
      */
-    public CollisionEstimationResult(CollisionEstimationResult original) {
-        long originalVa = original.va();
+    public CollisionEstimationResult(ConstCollisionEstimationResult original) {
+        long originalVa = original.targetVa();
         long copyVa = createCopy(originalVa);
         setVirtualAddress(copyVa, () -> free(copyVa));
     }
@@ -74,219 +77,13 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
     }
 
     /**
-     * Return the number of contact impulses. The estimate is unaffected.
-     *
-     * @return the count (&ge;0)
-     */
-    public int countContactImpulses() {
-        long estimateVa = va();
-        int result = countContactImpulses(estimateVa);
-
-        return result;
-    }
-
-    /**
-     * Return the angular friction impulse. The estimate is unaffected. (native
-     * attribute: mAngularFrictionImpulse)
-     *
-     * @return the impulse value (in kilogram.meters per second)
-     */
-    public float getAngularFrictionImpulse() {
-        long estimateVa = va();
-        float result = getAngularFrictionImpulse(estimateVa);
-
-        return result;
-    }
-
-    /**
-     * Copy the angular velocity of body 1. The estimate is unaffected. (native
-     * attribute: mAngularVelocity1)
-     *
-     * @return a new velocity vector (in radians per second, in system
-     * coordinates)
-     */
-    public Vec3 getAngularVelocity1() {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getAngularVelocity1(estimateVa, storeFloats);
-        Vec3 result = new Vec3(storeFloats);
-
-        return result;
-    }
-
-    /**
-     * Copy the angular velocity of body 1. The estimate is unaffected. (native
-     * attribute: mAngularVelocity1)
-     *
-     * @param storeResult storage for the velocity (in radians per second, in
-     * system coordinates, not {@code null}, modified)
-     */
-    public void getAngularVelocity1(Vec3 storeResult) {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getAngularVelocity1(estimateVa, storeFloats);
-        storeResult.set(storeFloats);
-    }
-
-    /**
-     * Copy the angular velocity of body 2. The estimate is unaffected. (native
-     * attribute: mAngularVelocity2)
-     *
-     * @return a new velocity vector (in radians per second, in system
-     * coordinates)
-     */
-    public Vec3 getAngularVelocity2() {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getAngularVelocity2(estimateVa, storeFloats);
-        Vec3 result = new Vec3(storeFloats);
-
-        return result;
-    }
-
-    /**
-     * Copy the angular velocity of body 2. The estimate is unaffected. (native
-     * attribute: mAngularVelocity2)
-     *
-     * @param storeResult storage for the velocity (in radians per second, in
-     * system coordinates, not {@code null}, modified)
-     */
-    public void getAngularVelocity2(Vec3 storeResult) {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getAngularVelocity2(estimateVa, storeFloats);
-        storeResult.set(storeFloats);
-    }
-
-    /**
-     * Return the impulse of the specified contact. The estimate is unaffected.
-     * (native attribute: mContactImpulse)
-     *
-     * @param index which contact (&ge;0)
-     * @return the impulse (in kilogram.meters per second)
-     */
-    public float getContactImpulse(int index) {
-        long estimateVa = va();
-        float result = getContactImpulse(estimateVa, index);
-
-        return result;
-    }
-
-    /**
-     * Copy the impulses to an array. The estimate is unaffected. (native
-     * attribute: mContactImpulse)
-     *
-     * @return a new array of impulses (in kilogram.meters per second)
-     */
-    public float[] getContactImpulses() {
-        long estimateVa = va();
-        int numImpulses = countContactImpulses(estimateVa);
-        float[] result = new float[numImpulses];
-        for (int index = 0; index < numImpulses; ++index) {
-            result[index] = getContactImpulse(estimateVa, index);
-        }
-
-        return result;
-    }
-
-    /**
-     * Copy the (linear) friction impulse. The estimate is unaffected. (native
-     * attribute: mFrictionImpulse)
-     *
-     * @return a new impulse vector (in kilogram.meters^2 per second, in system
-     * coordinates)
-     */
-    public Vec3 getFrictionImpulse() {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getFrictionImpulse(estimateVa, storeFloats);
-        Vec3 result = new Vec3(storeFloats);
-
-        return result;
-    }
-
-    /**
-     * Copy the (linear) friction impulse. The estimate is unaffected. (native
-     * attribute: mFrictionImpulse)
-     *
-     * @param storeResult storage for the impulse (in kilogram.meters^2 per
-     * second, in system coordinates, not {@code null}, modified)
-     */
-    public void getFrictionImpulse(Vec3 storeResult) {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getFrictionImpulse(estimateVa, storeFloats);
-        storeResult.set(storeFloats);
-    }
-
-    /**
-     * Copy the linear velocity of body 1. The estimate is unaffected. (native
-     * attribute: mLinearVelocity1)
-     *
-     * @return a new velocity vector (in meters per second, in system
-     * coordinates)
-     */
-    public Vec3 getLinearVelocity1() {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getLinearVelocity1(estimateVa, storeFloats);
-        Vec3 result = new Vec3(storeFloats);
-
-        return result;
-    }
-
-    /**
-     * Copy the linear velocity of body 1. The estimate is unaffected. (native
-     * attribute: mLinearVelocity1)
-     *
-     * @param storeResult storage for the velocity (in meters per second, in
-     * system coordinates, not {@code null}, modified)
-     */
-    public void getLinearVelocity1(Vec3 storeResult) {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getLinearVelocity1(estimateVa, storeFloats);
-        storeResult.set(storeFloats);
-    }
-
-    /**
-     * Copy the linear velocity of body 2. The estimate is unaffected. (native
-     * attribute: mLinearVelocity1)
-     *
-     * @return a new velocity vector (in meters per second, in system
-     * coordinates)
-     */
-    public Vec3 getLinearVelocity2() {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getLinearVelocity2(estimateVa, storeFloats);
-        Vec3 result = new Vec3(storeFloats);
-
-        return result;
-    }
-
-    /**
-     * Copy the linear velocity of body 2. The estimate is unaffected. (native
-     * attribute: mLinearVelocity2)
-     *
-     * @param storeResult storage for the velocity (in meters per second, in
-     * system coordinates, not {@code null}, modified)
-     */
-    public void getLinearVelocity2(Vec3 storeResult) {
-        long estimateVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getLinearVelocity2(estimateVa, storeFloats);
-        storeResult.set(storeFloats);
-    }
-
-    /**
      * Copy the argument to the current estimate.
      *
      * @param source the estimate to copy (not {@code null}, unaffected)
      */
-    public void set(CollisionEstimationResult source) {
+    public void set(ConstCollisionEstimationResult source) {
         long targetVa = va();
-        long sourceVa = source.va();
+        long sourceVa = source.targetVa();
         assign(targetVa, sourceVa);
     }
 
@@ -384,6 +181,228 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
         float vy = velocity.getY();
         float vz = velocity.getZ();
         setLinearVelocity2(estimateVa, vx, vy, vz);
+    }
+    // *************************************************************************
+    // ConstCollisionEstimationResult methods
+
+    /**
+     * Return the number of contact impulses. The estimate is unaffected.
+     *
+     * @return the count (&ge;0)
+     */
+    @Override
+    public int countContactImpulses() {
+        long estimateVa = va();
+        int result = countContactImpulses(estimateVa);
+
+        return result;
+    }
+
+    /**
+     * Return the angular friction impulse. The estimate is unaffected. (native
+     * attribute: mAngularFrictionImpulse)
+     *
+     * @return the impulse value (in kilogram.meters per second)
+     */
+    @Override
+    public float getAngularFrictionImpulse() {
+        long estimateVa = va();
+        float result = getAngularFrictionImpulse(estimateVa);
+
+        return result;
+    }
+
+    /**
+     * Copy the angular velocity of body 1. The estimate is unaffected. (native
+     * attribute: mAngularVelocity1)
+     *
+     * @return a new velocity vector (in radians per second, in system
+     * coordinates)
+     */
+    @Override
+    public Vec3 getAngularVelocity1() {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getAngularVelocity1(estimateVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
+
+        return result;
+    }
+
+    /**
+     * Copy the angular velocity of body 1. The estimate is unaffected. (native
+     * attribute: mAngularVelocity1)
+     *
+     * @param storeResult storage for the velocity (in radians per second, in
+     * system coordinates, not {@code null}, modified)
+     */
+    @Override
+    public void getAngularVelocity1(Vec3 storeResult) {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getAngularVelocity1(estimateVa, storeFloats);
+        storeResult.set(storeFloats);
+    }
+
+    /**
+     * Copy the angular velocity of body 2. The estimate is unaffected. (native
+     * attribute: mAngularVelocity2)
+     *
+     * @return a new velocity vector (in radians per second, in system
+     * coordinates)
+     */
+    @Override
+    public Vec3 getAngularVelocity2() {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getAngularVelocity2(estimateVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
+
+        return result;
+    }
+
+    /**
+     * Copy the angular velocity of body 2. The estimate is unaffected. (native
+     * attribute: mAngularVelocity2)
+     *
+     * @param storeResult storage for the velocity (in radians per second, in
+     * system coordinates, not {@code null}, modified)
+     */
+    @Override
+    public void getAngularVelocity2(Vec3 storeResult) {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getAngularVelocity2(estimateVa, storeFloats);
+        storeResult.set(storeFloats);
+    }
+
+    /**
+     * Return the impulse of the specified contact. The estimate is unaffected.
+     * (native attribute: mContactImpulse)
+     *
+     * @param index which contact (&ge;0)
+     * @return the impulse (in kilogram.meters per second)
+     */
+    @Override
+    public float getContactImpulse(int index) {
+        long estimateVa = va();
+        float result = getContactImpulse(estimateVa, index);
+
+        return result;
+    }
+
+    /**
+     * Copy the impulses to an array. The estimate is unaffected. (native
+     * attribute: mContactImpulse)
+     *
+     * @return a new array of impulses (in kilogram.meters per second)
+     */
+    @Override
+    public float[] getContactImpulses() {
+        long estimateVa = va();
+        int numImpulses = countContactImpulses(estimateVa);
+        float[] result = new float[numImpulses];
+        for (int index = 0; index < numImpulses; ++index) {
+            result[index] = getContactImpulse(estimateVa, index);
+        }
+
+        return result;
+    }
+
+    /**
+     * Copy the (linear) friction impulse. The estimate is unaffected. (native
+     * attribute: mFrictionImpulse)
+     *
+     * @return a new impulse vector (in kilogram.meters^2 per second, in system
+     * coordinates)
+     */
+    @Override
+    public Vec3 getFrictionImpulse() {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getFrictionImpulse(estimateVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
+
+        return result;
+    }
+
+    /**
+     * Copy the (linear) friction impulse. The estimate is unaffected. (native
+     * attribute: mFrictionImpulse)
+     *
+     * @param storeResult storage for the impulse (in kilogram.meters^2 per
+     * second, in system coordinates, not {@code null}, modified)
+     */
+    @Override
+    public void getFrictionImpulse(Vec3 storeResult) {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getFrictionImpulse(estimateVa, storeFloats);
+        storeResult.set(storeFloats);
+    }
+
+    /**
+     * Copy the linear velocity of body 1. The estimate is unaffected. (native
+     * attribute: mLinearVelocity1)
+     *
+     * @return a new velocity vector (in meters per second, in system
+     * coordinates)
+     */
+    @Override
+    public Vec3 getLinearVelocity1() {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getLinearVelocity1(estimateVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
+
+        return result;
+    }
+
+    /**
+     * Copy the linear velocity of body 1. The estimate is unaffected. (native
+     * attribute: mLinearVelocity1)
+     *
+     * @param storeResult storage for the velocity (in meters per second, in
+     * system coordinates, not {@code null}, modified)
+     */
+    @Override
+    public void getLinearVelocity1(Vec3 storeResult) {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getLinearVelocity1(estimateVa, storeFloats);
+        storeResult.set(storeFloats);
+    }
+
+    /**
+     * Copy the linear velocity of body 2. The estimate is unaffected. (native
+     * attribute: mLinearVelocity1)
+     *
+     * @return a new velocity vector (in meters per second, in system
+     * coordinates)
+     */
+    @Override
+    public Vec3 getLinearVelocity2() {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getLinearVelocity2(estimateVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
+
+        return result;
+    }
+
+    /**
+     * Copy the linear velocity of body 2. The estimate is unaffected. (native
+     * attribute: mLinearVelocity2)
+     *
+     * @param storeResult storage for the velocity (in meters per second, in
+     * system coordinates, not {@code null}, modified)
+     */
+    @Override
+    public void getLinearVelocity2(Vec3 storeResult) {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getLinearVelocity2(estimateVa, storeFloats);
+        storeResult.set(storeFloats);
     }
     // *************************************************************************
     // native private methods
