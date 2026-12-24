@@ -25,6 +25,7 @@ import com.github.stephengold.joltjni.readonly.ConstAaBox;
 import com.github.stephengold.joltjni.readonly.ConstShape;
 import com.github.stephengold.joltjni.readonly.RMat44Arg;
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
+import java.nio.DoubleBuffer;
 import java.nio.FloatBuffer;
 
 /**
@@ -168,10 +169,9 @@ public class RShapeCast extends JoltPhysicsObject {
      */
     public RVec3 getPointOnRay(float fraction) {
         long castVa = va();
-        double xx = getPointOnRayX(castVa, fraction);
-        double yy = getPointOnRayY(castVa, fraction);
-        double zz = getPointOnRayZ(castVa, fraction);
-        RVec3 result = new RVec3(xx, yy, zz);
+        DoubleBuffer storeDoubles = Temporaries.doubleBuffer1.get();
+        getPointOnRay(castVa, fraction, storeDoubles);
+        RVec3 result = new RVec3(storeDoubles);
 
         return result;
     }
@@ -210,11 +210,8 @@ public class RShapeCast extends JoltPhysicsObject {
     native private static void getDirection(
             long castVa, FloatBuffer storeFloats);
 
-    native private static double getPointOnRayX(long castVa, float fraction);
-
-    native private static double getPointOnRayY(long castVa, float fraction);
-
-    native private static double getPointOnRayZ(long castVa, float fraction);
+    native private static void getPointOnRay(
+            long castVa, float fraction, DoubleBuffer storeDoubles);
 
     native private static long getShape(long castVa);
 }

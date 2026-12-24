@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2025 Stephen Gold
+Copyright (c) 2024-2026 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -128,41 +128,19 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_RShapeCast_getDirecti
 
 /*
  * Class:     com_github_stephengold_joltjni_RShapeCast
- * Method:    getPointOnRayX
- * Signature: (JF)D
+ * Method:    getPointOnRay
+ * Signature: (JFLjava/nio/DoubleBuffer;)V
  */
-JNIEXPORT jdouble JNICALL Java_com_github_stephengold_joltjni_RShapeCast_getPointOnRayX
-  (JNIEnv *, jclass, jlong castVa, jfloat fraction) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_RShapeCast_getPointOnRay
+  (JNIEnv *pEnv, jclass, jlong castVa, jfloat fraction, jobject storeDoubles) {
     const RShapeCast * const pShapeCast
             = reinterpret_cast<RShapeCast *> (castVa);
-    const double result = pShapeCast->GetPointOnRay(fraction).GetX();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_RShapeCast
- * Method:    getPointOnRayY
- * Signature: (JF)D
- */
-JNIEXPORT jdouble JNICALL Java_com_github_stephengold_joltjni_RShapeCast_getPointOnRayY
-  (JNIEnv *, jclass, jlong castVa, jfloat fraction) {
-    const RShapeCast * const pShapeCast
-            = reinterpret_cast<RShapeCast *> (castVa);
-    const double result = pShapeCast->GetPointOnRay(fraction).GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_RShapeCast
- * Method:    getPointOnRayZ
- * Signature: (JF)D
- */
-JNIEXPORT jdouble JNICALL Java_com_github_stephengold_joltjni_RShapeCast_getPointOnRayZ
-  (JNIEnv *, jclass, jlong castVa, jfloat fraction) {
-    const RShapeCast * const pShapeCast
-            = reinterpret_cast<RShapeCast *> (castVa);
-    const double result = pShapeCast->GetPointOnRay(fraction).GetZ();
-    return result;
+    DIRECT_DOUBLE_BUFFER(pEnv, storeDoubles, pDoubles, capacityDoubles);
+    JPH_ASSERT(capacityDoubles >= 3);
+    const RVec3 result = pShapeCast->GetPointOnRay(fraction);
+    pDoubles[0] = result.GetX();
+    pDoubles[1] = result.GetY();
+    pDoubles[2] = result.GetZ();
 }
 
 /*
