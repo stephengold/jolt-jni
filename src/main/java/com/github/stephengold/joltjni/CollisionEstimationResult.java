@@ -156,6 +156,20 @@ public class CollisionEstimationResult
     }
 
     /**
+     * Alter the offset where friction is applied relative to the base offset of
+     * the manifold. (native attribute: mFrictionPoint)
+     *
+     * @param offset the desired offset (in meters, default=(0,0,0))
+     */
+    public void setFrictionPoint(Vec3Arg offset) {
+        long estimateVa = va();
+        float dx = offset.getX();
+        float dy = offset.getY();
+        float dz = offset.getZ();
+        setFrictionPoint(estimateVa, dx, dy, dz);
+    }
+
+    /**
      * Alter the linear velocity of body 1. (native attribute: mLinearVelocity1)
      *
      * @param velocity the desired velocity vector (meters per second in system
@@ -342,6 +356,39 @@ public class CollisionEstimationResult
     }
 
     /**
+     * Copy the offset where friction is applied relative to the base offset of
+     * the manifold. The estimate is unaffected. (native attribute:
+     * mFrictionPoint)
+     *
+     * @return the offset (in meters)
+     */
+    @Override
+    public Vec3 getFrictionPoint() {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getFrictionPoint(estimateVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
+
+        return result;
+    }
+
+    /**
+     * Copy the offset where friction is applied relative to the base offset of
+     * the manifold. The estimate is unaffected. (native attribute:
+     * mFrictionPoint)
+     *
+     * @param storeResult storage for the offset (in meters, not {@code null},
+     * modified)
+     */
+    @Override
+    public void getFrictionPoint(Vec3 storeResult) {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getFrictionPoint(estimateVa, storeFloats);
+        storeResult.set(storeFloats);
+    }
+
+    /**
      * Copy the linear velocity of body 1. The estimate is unaffected. (native
      * attribute: mLinearVelocity1)
      *
@@ -435,6 +482,9 @@ public class CollisionEstimationResult
     native private static void getFrictionImpulse(
             long estimateVa, FloatBuffer storeFloats);
 
+    native private static void getFrictionPoint(
+            long estimateVa, FloatBuffer storeFloats);
+
     native private static void getLinearVelocity1(
             long estimateVa, FloatBuffer storeFloats);
 
@@ -455,6 +505,9 @@ public class CollisionEstimationResult
 
     native private static void setFrictionImpulse(
             long estimateVa, float ix, float iy, float iz);
+
+    native private static void setFrictionPoint(
+            long estimateVa, float dx, float dy, float dz);
 
     native private static void setLinearVelocity1(
             long estimateVa, float vx, float vy, float vz);

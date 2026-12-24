@@ -178,6 +178,23 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_CollisionEstimationRe
 
 /*
  * Class:     com_github_stephengold_joltjni_CollisionEstimationResult
+ * Method:    getFrictionPoint
+ * Signature: (JLjava/nio/FloatBuffer;)V
+ */
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_CollisionEstimationResult_getFrictionPoint
+  (JNIEnv *pEnv, jclass, jlong estimateVa, jobject storeFloats) {
+    const CollisionEstimationResult * const pEstimate
+            = reinterpret_cast<CollisionEstimationResult *> (estimateVa);
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3& result = pEstimate->mFrictionPoint;
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
+}
+
+/*
+ * Class:     com_github_stephengold_joltjni_CollisionEstimationResult
  * Method:    getLinearVelocity1
  * Signature: (JLjava/nio/FloatBuffer;)V
  */
@@ -271,6 +288,19 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_CollisionEstimationRe
             = reinterpret_cast<CollisionEstimationResult *> (estimateVa);
     const Vec3 impulse(ix, iy, iz);
     pEstimate->mFrictionImpulse = impulse;
+}
+
+/*
+ * Class:     com_github_stephengold_joltjni_CollisionEstimationResult
+ * Method:    setFrictionPoint
+ * Signature: (JFFF)V
+ */
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_CollisionEstimationResult_setFrictionPoint
+  (JNIEnv *, jclass, jlong estimateVa, jfloat dx, jfloat dy, jfloat dz) {
+    CollisionEstimationResult * const pEstimate
+            = reinterpret_cast<CollisionEstimationResult *> (estimateVa);
+    const Vec3 offset(dx, dy, dz);
+    pEstimate->mFrictionPoint = offset;
 }
 
 /*

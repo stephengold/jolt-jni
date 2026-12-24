@@ -24,7 +24,8 @@ package com.github.stephengold.joltjni.readonly;
 import com.github.stephengold.joltjni.Vec3;
 
 /**
- * Read-only access to a {@code CollisionEstimationResult}.
+ * Read-only access to a {@code CollisionEstimationResult}. (native type: const
+ * ContactManifold)
  *
  * @author Stephen Gold sgold@sonic.net
  */
@@ -97,6 +98,25 @@ public interface ConstCollisionEstimationResult extends ConstJoltPhysicsObject {
      * coordinates)
      */
     Vec3 getFrictionImpulse();
+
+    /**
+     * Copy the offset where friction is applied relative to the base offset of
+     * the manifold. The estimate is unaffected. (native attribute:
+     * mFrictionPoint)
+     *
+     * @return the offset (in meters)
+     */
+    Vec3 getFrictionPoint();
+
+    /**
+     * Copy the offset where friction is applied relative to the base offset of
+     * the manifold. The estimate is unaffected. (native attribute:
+     * mFrictionPoint)
+     *
+     * @param storeResult storage for the offset (in meters, not {@code null},
+     * modified)
+     */
+    void getFrictionPoint(Vec3 storeResult);
 
     /**
      * Copy the (linear) friction impulse. The estimate is unaffected.
