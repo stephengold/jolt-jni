@@ -171,6 +171,21 @@ public class ContactSettings
         float vz = velocity.getZ();
         setRelativeLinearSurfaceVelocity(settingsVa, vx, vy, vz);
     }
+
+    /**
+     * Alter whether the contact should invoke
+     * {@code ContactListener.onContactSolved()} each time its velocity
+     * constraints are solved. Needs to be re-enabled after each
+     * {@code onContactAdded()} or {@code onContactPersisted()}. (native
+     * attribute: mReportContactSolved)
+     *
+     * @param enable {@code true} to enable the callback, otherwise
+     * {@code false} (default=false)
+     */
+    public void setReportContactSolved(boolean enable) {
+        long settingsVa = va();
+        setReportContactSolved(settingsVa, enable);
+    }
     // *************************************************************************
     // ConstContactSettings methods
 
@@ -302,6 +317,21 @@ public class ContactSettings
         Vec3 result = new Vec3(storeFloats);
 
         return result;
+    }
+
+    /**
+     * Test whether the contact should invoke
+     * {@code ContactListener.onContactSolved()} each time its velocity
+     * constraints are solved. The settings are unaffected. (native attribute:
+     * mReportContactSolved)
+     *
+     * @return {@code true} if the callback is enabled, otherwise {@code false}
+     * (default=false)
+     */
+    @Override
+    public boolean getReportContactSolved() {
+        long settingsVa = va();
+        boolean result = getReportContactSolved(settingsVa);
 
         return result;
     }
@@ -332,6 +362,8 @@ public class ContactSettings
     native private static void getRelativeLinearSurfaceVelocity(
             long settingsVa, FloatBuffer storeFloats);
 
+    native private static boolean getReportContactSolved(long settingsVa);
+
     native private static void setCombinedFriction(
             long settingsVa, float friction);
 
@@ -355,4 +387,7 @@ public class ContactSettings
 
     native private static void setRelativeLinearSurfaceVelocity(
             long settingsVa, float vx, float vy, float vz);
+
+    native private static void setReportContactSolved(
+            long settingsVa, boolean enable);
 }

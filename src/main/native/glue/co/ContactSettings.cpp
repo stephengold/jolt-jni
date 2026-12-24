@@ -177,6 +177,19 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRe
 
 /*
  * Class:     com_github_stephengold_joltjni_ContactSettings
+ * Method:    getReportContactSolved
+ * Signature: (J)Z
+ */
+JNIEXPORT jboolean JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getReportContactSolved
+  (JNIEnv *, jclass, jlong settingsVa) {
+    const ContactSettings * const pSettings
+            = reinterpret_cast<ContactSettings *> (settingsVa);
+    const bool result = pSettings->mReportContactSolved;
+    return result;
+}
+
+/*
+ * Class:     com_github_stephengold_joltjni_ContactSettings
  * Method:    setCombinedFriction
  * Signature: (JF)V
  */
@@ -283,4 +296,16 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_ContactSettings_setRe
             = reinterpret_cast<ContactSettings *> (settingsVa);
     const Vec3 velocity(vx, vy, vz);
     pSettings->mRelativeLinearSurfaceVelocity = velocity;
+}
+
+/*
+ * Class:     com_github_stephengold_joltjni_ContactSettings
+ * Method:    setReportContactSolved
+ * Signature: (JZ)V
+ */
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_ContactSettings_setReportContactSolved
+  (JNIEnv *, jclass, jlong settingsVa, jboolean enable) {
+    ContactSettings * const pSettings
+            = reinterpret_cast<ContactSettings *> (settingsVa);
+    pSettings->mReportContactSolved = enable;
 }

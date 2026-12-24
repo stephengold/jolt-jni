@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2025 Stephen Gold
+Copyright (c) 2024-2026 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -101,4 +101,14 @@ public interface ConstContactSettings extends ConstJoltPhysicsObject {
      * @return a new velocity vector (meters per second in system coordinates)
      */
     Vec3 getRelativeLinearSurfaceVelocity();
+
+    /**
+     * Test whether the contact should invoke
+     * {@code ContactListener.onContactSolved()} each time its velocity
+     * constraints are solved. The settings are unaffected.
+     *
+     * @return {@code true} if the callback is enabled, otherwise {@code false}
+     * (default=false)
+     */
+    boolean getReportContactSolved();
 }
