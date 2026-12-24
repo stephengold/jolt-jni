@@ -21,6 +21,7 @@ SOFTWARE.
  */
 package com.github.stephengold.joltjni;
 
+import com.github.stephengold.joltjni.readonly.Vec3Arg;
 import java.nio.FloatBuffer;
 
 /**
@@ -40,8 +41,62 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
         long estimateVa = createDefault();
         setVirtualAddress(estimateVa, () -> free(estimateVa));
     }
+
+    /**
+     * Instantiate a copy of the specified estimate.
+     *
+     * @param original the estimate to copy (not {@code null}, unaffected)
+     */
+    public CollisionEstimationResult(CollisionEstimationResult original) {
+        long originalVa = original.va();
+        long copyVa = createCopy(originalVa);
+        setVirtualAddress(copyVa, () -> free(copyVa));
+    }
     // *************************************************************************
     // new methods exposed
+
+    /**
+     * Append a contact impulse.
+     *
+     * @param impulse the desired impulse (in kilogram.meters per second)
+     */
+    public void appendContactImpulse(float impulse) {
+        long estimateVa = va();
+        appendContactImpulse(estimateVa, impulse);
+    }
+
+    /**
+     * Clear all contact impulses. (native attribute: mContactImpulse)
+     */
+    public void clearContactImpulses() {
+        long estimateVa = va();
+        clearContactImpulses(estimateVa);
+    }
+
+    /**
+     * Return the number of contact impulses. The estimate is unaffected.
+     *
+     * @return the count (&ge;0)
+     */
+    public int countContactImpulses() {
+        long estimateVa = va();
+        int result = countContactImpulses(estimateVa);
+
+        return result;
+    }
+
+    /**
+     * Return the angular friction impulse. The estimate is unaffected. (native
+     * attribute: mAngularFrictionImpulse)
+     *
+     * @return the impulse value (in kilogram.meters per second)
+     */
+    public float getAngularFrictionImpulse() {
+        long estimateVa = va();
+        float result = getAngularFrictionImpulse(estimateVa);
+
+        return result;
+    }
 
     /**
      * Copy the angular velocity of body 1. The estimate is unaffected. (native
@@ -104,7 +159,22 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
     }
 
     /**
-     * Copy the impulses to an array. (native attribute: mContactImpulse)
+     * Return the impulse of the specified contact. The estimate is unaffected.
+     * (native attribute: mContactImpulse)
+     *
+     * @param index which contact (&ge;0)
+     * @return the impulse (in kilogram.meters per second)
+     */
+    public float getContactImpulse(int index) {
+        long estimateVa = va();
+        float result = getContactImpulse(estimateVa, index);
+
+        return result;
+    }
+
+    /**
+     * Copy the impulses to an array. The estimate is unaffected. (native
+     * attribute: mContactImpulse)
      *
      * @return a new array of impulses (in kilogram.meters per second)
      */
@@ -117,6 +187,36 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
         }
 
         return result;
+    }
+
+    /**
+     * Copy the (linear) friction impulse. The estimate is unaffected. (native
+     * attribute: mFrictionImpulse)
+     *
+     * @return a new impulse vector (in kilogram.meters^2 per second, in system
+     * coordinates)
+     */
+    public Vec3 getFrictionImpulse() {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getFrictionImpulse(estimateVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
+
+        return result;
+    }
+
+    /**
+     * Copy the (linear) friction impulse. The estimate is unaffected. (native
+     * attribute: mFrictionImpulse)
+     *
+     * @param storeResult storage for the impulse (in kilogram.meters^2 per
+     * second, in system coordinates, not {@code null}, modified)
+     */
+    public void getFrictionImpulse(Vec3 storeResult) {
+        long estimateVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getFrictionImpulse(estimateVa, storeFloats);
+        storeResult.set(storeFloats);
     }
 
     /**
@@ -178,14 +278,132 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
         getLinearVelocity2(estimateVa, storeFloats);
         storeResult.set(storeFloats);
     }
+
+    /**
+     * Copy the argument to the current estimate.
+     *
+     * @param source the estimate to copy (not {@code null}, unaffected)
+     */
+    public void set(CollisionEstimationResult source) {
+        long targetVa = va();
+        long sourceVa = source.va();
+        assign(targetVa, sourceVa);
+    }
+
+    /**
+     * Alter the angular friction impulse. (native attribute:
+     * mAngularFrictionImpulse)
+     *
+     * @param impulse the desired impulse value (in kilogram.meters per second,
+     * default=0)
+     */
+    public void setAngularFrictionImpulse(float impulse) {
+        long estimateVa = va();
+        setAngularFrictionImpulse(estimateVa, impulse);
+    }
+
+    /**
+     * Alter the angular velocity of body 1. (native attribute:
+     * mAngularVelocity1)
+     *
+     * @param w the desired velocity vector (in radians per second, in system
+     * coordinates, default=(0,0,0))
+     */
+    public void setAngularVelocity1(Vec3Arg w) {
+        long estimateVa = va();
+        float wx = w.getX();
+        float wy = w.getY();
+        float wz = w.getZ();
+        setAngularVelocity1(estimateVa, wx, wy, wz);
+    }
+
+    /**
+     * Alter the angular velocity of body 2. (native attribute:
+     * mAngularVelocity2)
+     *
+     * @param w the desired velocity vector (in radians per second, in system
+     * coordinates, default=(0,0,0))
+     */
+    public void setAngularVelocity2(Vec3Arg w) {
+        long estimateVa = va();
+        float wx = w.getX();
+        float wy = w.getY();
+        float wz = w.getZ();
+        setAngularVelocity2(estimateVa, wx, wy, wz);
+    }
+
+    /**
+     * Alter the impulse of the specified contact. (native attribute:
+     * mContactImpulse)
+     *
+     * @param index which contact (&ge;0)
+     * @param impulse the desired impulse (in kilogram.meters per second)
+     */
+    public void setContactImpulse(int index, float impulse) {
+        long estimateVa = va();
+        setContactImpulse(estimateVa, index, impulse);
+    }
+
+    /**
+     * Alter the (linear) friction impulse. (native attribute: mFrictionImpulse)
+     *
+     * @param impulse the desired impulse (in kilogram.meters^2 per second, in
+     * system coordinates, default=(0,0,0)))
+     */
+    public void setFrictionImpulse(Vec3Arg impulse) {
+        long estimateVa = va();
+        float ix = impulse.getX();
+        float iy = impulse.getY();
+        float iz = impulse.getZ();
+        setFrictionImpulse(estimateVa, ix, iy, iz);
+    }
+
+    /**
+     * Alter the linear velocity of body 1. (native attribute: mLinearVelocity1)
+     *
+     * @param velocity the desired velocity vector (meters per second in system
+     * coordinates, default=(0,0,0)))
+     */
+    public void setLinearVelocity1(Vec3Arg velocity) {
+        long estimateVa = va();
+        float vx = velocity.getX();
+        float vy = velocity.getY();
+        float vz = velocity.getZ();
+        setLinearVelocity1(estimateVa, vx, vy, vz);
+    }
+
+    /**
+     * Alter the linear velocity of body 2. (native attribute: mLinearVelocity1)
+     *
+     * @param velocity the desired velocity vector (meters per second in system
+     * coordinates, default=(0,0,0)))
+     */
+    public void setLinearVelocity2(Vec3Arg velocity) {
+        long estimateVa = va();
+        float vx = velocity.getX();
+        float vy = velocity.getY();
+        float vz = velocity.getZ();
+        setLinearVelocity2(estimateVa, vx, vy, vz);
+    }
     // *************************************************************************
     // native private methods
 
+    native private static void appendContactImpulse(
+            long estimateVa, float impulse);
+
+    native private static void assign(long targetVa, long sourceVa);
+
+    native private static void clearContactImpulses(long estimateVa);
+
     native private static int countContactImpulses(long estimateVa);
+
+    native private static long createCopy(long originalVa);
 
     native private static long createDefault();
 
     native private static void free(long estimateVa);
+
+    native private static float getAngularFrictionImpulse(long estimateVa);
 
     native private static void getAngularVelocity1(
             long estimateVa, FloatBuffer storeFloats);
@@ -195,9 +413,33 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
 
     native private static float getContactImpulse(long estimateVa, int index);
 
+    native private static void getFrictionImpulse(
+            long estimateVa, FloatBuffer storeFloats);
+
     native private static void getLinearVelocity1(
             long estimateVa, FloatBuffer storeFloats);
 
     native private static void getLinearVelocity2(
             long estimateVa, FloatBuffer storeFloats);
+
+    native private static void setAngularFrictionImpulse(
+            long estimateVa, float impulse);
+
+    native private static void setAngularVelocity1(
+            long estimateVa, float wx, float wy, float wz);
+
+    native private static void setAngularVelocity2(
+            long estimateVa, float wx, float wy, float wz);
+
+    native private static void setContactImpulse(
+            long estimateVa, int index, float impulse);
+
+    native private static void setFrictionImpulse(
+            long estimateVa, float ix, float iy, float iz);
+
+    native private static void setLinearVelocity1(
+            long estimateVa, float vx, float vy, float vz);
+
+    native private static void setLinearVelocity2(
+            long estimateVa, float vx, float vy, float vz);
 }
