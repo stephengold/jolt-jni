@@ -214,6 +214,7 @@ public class Test018 {
         TestUtils.assertEquals(0f, 0f, 0f, est.getAngularVelocity1(), 0f);
         TestUtils.assertEquals(0f, 0f, 0f, est.getAngularVelocity2(), 0f);
         TestUtils.assertEquals(0f, 0f, 0f, est.getFrictionImpulse(), 0f);
+        TestUtils.assertEquals(0f, 0f, 0f, est.getFrictionPoint(), 0f);
         TestUtils.assertEquals(0f, 0f, 0f, est.getLinearVelocity1(), 0f);
         TestUtils.assertEquals(0f, 0f, 0f, est.getLinearVelocity2(), 0f);
     }
@@ -229,6 +230,7 @@ public class Test018 {
         est.setAngularVelocity1(new Vec3(8f, 1f, 4f));
         est.setAngularVelocity2(new Vec3(3f, 6f, 2f));
         est.setFrictionImpulse(new Vec3(5f, 9f, 11f));
+        est.setFrictionPoint(new Vec3(7f, 10f, 15f));
         est.setLinearVelocity1(new Vec3(12f, 21f, 14f));
         est.setLinearVelocity2(new Vec3(13f, 16f, 12f));
 
@@ -238,6 +240,7 @@ public class Test018 {
         TestUtils.assertEquals(8f, 1f, 4f, est.getAngularVelocity1(), 0f);
         TestUtils.assertEquals(3f, 6f, 2f, est.getAngularVelocity2(), 0f);
         TestUtils.assertEquals(5f, 9f, 11f, est.getFrictionImpulse(), 0f);
+        TestUtils.assertEquals(7f, 10f, 15f, est.getFrictionPoint(), 0f);
         TestUtils.assertEquals(12f, 21f, 14f, est.getLinearVelocity1(), 0f);
         TestUtils.assertEquals(13f, 16f, 12f, est.getLinearVelocity2(), 0f);
     }
