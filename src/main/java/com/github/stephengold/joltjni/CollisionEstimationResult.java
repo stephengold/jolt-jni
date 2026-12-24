@@ -47,7 +47,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      * Copy the angular velocity of body 1. The estimate is unaffected. (native
      * attribute: mAngularVelocity1)
      *
-     * @return a new velocity vector (radians per second in system coordinates)
+     * @return a new velocity vector (in radians per second, in system
+     * coordinates)
      */
     public Vec3 getAngularVelocity1() {
         long estimateVa = va();
@@ -62,8 +63,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      * Copy the angular velocity of body 1. The estimate is unaffected. (native
      * attribute: mAngularVelocity1)
      *
-     * @param storeResult storage for the velocity (radians per second in system
-     * coordinates, not {@code null}, modified)
+     * @param storeResult storage for the velocity (in radians per second, in
+     * system coordinates, not {@code null}, modified)
      */
     public void getAngularVelocity1(Vec3 storeResult) {
         long estimateVa = va();
@@ -76,7 +77,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      * Copy the angular velocity of body 2. The estimate is unaffected. (native
      * attribute: mAngularVelocity2)
      *
-     * @return a new velocity vector (radians per second in system coordinates)
+     * @return a new velocity vector (in radians per second, in system
+     * coordinates)
      */
     public Vec3 getAngularVelocity2() {
         long estimateVa = va();
@@ -91,8 +93,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      * Copy the angular velocity of body 2. The estimate is unaffected. (native
      * attribute: mAngularVelocity2)
      *
-     * @param storeResult storage for the velocity (radians per second in system
-     * coordinates, not {@code null}, modified)
+     * @param storeResult storage for the velocity (in radians per second, in
+     * system coordinates, not {@code null}, modified)
      */
     public void getAngularVelocity2(Vec3 storeResult) {
         long estimateVa = va();
@@ -104,7 +106,7 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
     /**
      * Copy the impulses to an array. (native attribute: mContactImpulse)
      *
-     * @return a new array of impulses (in kilogram.meter per second)
+     * @return a new array of impulses (in kilogram.meters per second)
      */
     public float[] getContactImpulses() {
         long estimateVa = va();
@@ -121,7 +123,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      * Copy the linear velocity of body 1. The estimate is unaffected. (native
      * attribute: mLinearVelocity1)
      *
-     * @return a new velocity vector (meters per second in system coordinates)
+     * @return a new velocity vector (in meters per second, in system
+     * coordinates)
      */
     public Vec3 getLinearVelocity1() {
         long estimateVa = va();
@@ -136,8 +139,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      * Copy the linear velocity of body 1. The estimate is unaffected. (native
      * attribute: mLinearVelocity1)
      *
-     * @param storeResult storage for the velocity (meters per second in system
-     * coordinates, not {@code null}, modified)
+     * @param storeResult storage for the velocity (in meters per second, in
+     * system coordinates, not {@code null}, modified)
      */
     public void getLinearVelocity1(Vec3 storeResult) {
         long estimateVa = va();
@@ -150,7 +153,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      * Copy the linear velocity of body 2. The estimate is unaffected. (native
      * attribute: mLinearVelocity1)
      *
-     * @return a new velocity vector (meters per second in system coordinates)
+     * @return a new velocity vector (in meters per second, in system
+     * coordinates)
      */
     public Vec3 getLinearVelocity2() {
         long estimateVa = va();
@@ -165,8 +169,8 @@ public class CollisionEstimationResult extends JoltPhysicsObject {
      * Copy the linear velocity of body 2. The estimate is unaffected. (native
      * attribute: mLinearVelocity2)
      *
-     * @param storeResult storage for the velocity (meters per second in system
-     * coordinates, not {@code null}, modified)
+     * @param storeResult storage for the velocity (in meters per second, in
+     * system coordinates, not {@code null}, modified)
      */
     public void getLinearVelocity2(Vec3 storeResult) {
         long estimateVa = va();
