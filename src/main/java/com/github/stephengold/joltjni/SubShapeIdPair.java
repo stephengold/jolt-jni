@@ -35,6 +35,39 @@ final public class SubShapeIdPair
     // constructors
 
     /**
+     * Instantiate a default pair.
+     */
+    public SubShapeIdPair() {
+        long pairVa = createDefault();
+        setVirtualAddress(pairVa, () -> free(pairVa));
+    }
+
+    /**
+     * Instantiate a copy of the specified pair.
+     *
+     * @param original the box to copy (not {@code null}, unaffected)
+     */
+    public SubShapeIdPair(ConstSubShapeIdPair original) {
+        long originalVa = original.targetVa();
+        long copyVa = createCopy(originalVa);
+        setVirtualAddress(copyVa, () -> free(copyVa));
+    }
+
+    /**
+     * Instantiate a pair with the specified IDs.
+     *
+     * @param body1Id the desired ID of the first body
+     * @param subShapeId1 the desired ID of the first sub-shape
+     * @param body2Id the desired ID of the 2nd body
+     * @param subShapeId2 the desired ID of the 2nd sub-shape
+     */
+    public SubShapeIdPair(
+            int body1Id, int subShapeId1, int body2Id, int subShapeId2) {
+        long pairVa = create(body1Id, subShapeId1, body2Id, subShapeId2);
+        setVirtualAddress(pairVa, () -> free(pairVa));
+    }
+
+    /**
      * Instantiate a pair with the specified native object assigned but not
      * owned.
      *
@@ -43,6 +76,19 @@ final public class SubShapeIdPair
      */
     public SubShapeIdPair(long pairVa) {
         setVirtualAddress(pairVa);
+    }
+    // *************************************************************************
+    // public methods
+
+    /**
+     * Copy the argument to the current pair.
+     *
+     * @param source the box to copy (not {@code null}, unaffected)
+     */
+    public void set(ConstSubShapeIdPair source) {
+        long targetVa = va();
+        long sourceVa = source.targetVa();
+        assign(targetVa, sourceVa);
     }
     // *************************************************************************
     // ConstSubShapeIdPair methods
@@ -132,6 +178,17 @@ final public class SubShapeIdPair
     }
     // *************************************************************************
     // native private methods
+
+    native private static void assign(long targetVa, long sourceVa);
+
+    native private static long create(
+            int body1Id, int subShapeId1, int body2Id, int subShapeId2);
+
+    native private static long createCopy(long originalVa);
+
+    native private static long createDefault();
+
+    native private static void free(long pairVa);
 
     native private static int getBody1Id(long pairVa);
 

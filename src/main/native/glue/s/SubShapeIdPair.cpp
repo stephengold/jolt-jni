@@ -32,6 +32,58 @@ using namespace JPH;
 
 /*
  * Class:     com_github_stephengold_joltjni_SubShapeIdPair
+ * Method:    assign
+ * Signature: (JJ)V
+ */
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SubShapeIdPair_assign
+  BODYOF_ASSIGN(SubShapeIDPair)
+
+/*
+ * Class:     com_github_stephengold_joltjni_SubShapeIdPair
+ * Method:    create
+ * Signature: (IIII)J
+ */
+JNIEXPORT jlong JNICALL Java_com_github_stephengold_joltjni_SubShapeIdPair_create
+  (JNIEnv *, jclass, jint body1Id, jint subShapeId1, jint body2Id,
+  jint subShapeId2) {
+    const BodyID bid1(body1Id);
+    SubShapeID ssid1;
+    ssid1.SetValue(subShapeId1);
+    const BodyID bid2(body2Id);
+    SubShapeID ssid2;
+    ssid1.SetValue(subShapeId2);
+    SubShapeIDPair * const pResult
+            = new SubShapeIDPair(bid1, ssid1, bid2, ssid2);
+    TRACE_NEW("SubShapeIDPair", pResult)
+    return reinterpret_cast<jlong> (pResult);
+}
+
+/*
+ * Class:     com_github_stephengold_joltjni_SubShapeIdPair
+ * Method:    createCopy
+ * Signature: (J)J
+ */
+JNIEXPORT jlong JNICALL Java_com_github_stephengold_joltjni_SubShapeIdPair_createCopy
+  BODYOF_CREATE_COPY(SubShapeIDPair)
+
+/*
+ * Class:     com_github_stephengold_joltjni_SubShapeIdPair
+ * Method:    createDefault
+ * Signature: ()J
+ */
+JNIEXPORT jlong JNICALL Java_com_github_stephengold_joltjni_SubShapeIdPair_createDefault
+  BODYOF_CREATE_DEFAULT(SubShapeIDPair)
+
+/*
+ * Class:     com_github_stephengold_joltjni_SubShapeIdPair
+ * Method:    free
+ * Signature: (J)V
+ */
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SubShapeIdPair_free
+  BODYOF_FREE(SubShapeIDPair)
+
+/*
+ * Class:     com_github_stephengold_joltjni_SubShapeIdPair
  * Method:    getBody1Id
  * Signature: (J)I
  */
