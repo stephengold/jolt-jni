@@ -23,6 +23,7 @@ package testjoltjni.junit;
 
 import com.github.stephengold.joltjni.CollideSettingsBase;
 import com.github.stephengold.joltjni.CollideShapeSettings;
+import com.github.stephengold.joltjni.CollisionEstimationResult;
 import com.github.stephengold.joltjni.CollisionGroup;
 import com.github.stephengold.joltjni.GroupFilterTable;
 import com.github.stephengold.joltjni.PhysicsSettings;
@@ -61,6 +62,7 @@ public class Test018 {
         TestUtils.initializeNativeLibrary();
 
         doCollideShapeSettings();
+        doCollisionEstimationResult();
         doCollisionGroup();
         doRayCastSettings();
         doShapeCastSettings();
@@ -84,6 +86,23 @@ public class Test018 {
         testCollideShapeSettingsDefaults(settings);
 
         TestUtils.testClose(copy, settings);
+        System.gc();
+    }
+
+    /**
+     * Test the {@code CollisionEstimationResult} class.
+     */
+    private static void doCollisionEstimationResult() {
+        CollisionEstimationResult est = new CollisionEstimationResult();
+
+        testCerDefaults(est);
+        CollisionEstimationResult copy = new CollisionEstimationResult(est);
+        testCerSetters(est);
+        testCerDefaults(copy);
+        est.set(copy);
+        testCerDefaults(est);
+
+        TestUtils.testClose(copy, est);
         System.gc();
     }
 
@@ -179,6 +198,46 @@ public class Test018 {
                 settings.getCollectFacesMode());
         Assert.assertEquals(0.4f, settings.getCollisionTolerance(), 0f);
         Assert.assertEquals(0.5f, settings.getPenetrationTolerance(), 0f);
+    }
+
+    /**
+     * Test the getters and defaults of the specified
+     * {@code CollisionEstimateResult}.
+     *
+     * @param est the settings to test (not {@code null}, unaffected)
+     */
+    private static void testCerDefaults(CollisionEstimationResult est) {
+        Assert.assertEquals(0, est.countContactImpulses());
+        Assert.assertEquals(0f, est.getAngularFrictionImpulse(), 0f);
+        TestUtils.assertEquals(0f, 0f, 0f, est.getAngularVelocity1(), 0f);
+        TestUtils.assertEquals(0f, 0f, 0f, est.getAngularVelocity2(), 0f);
+        TestUtils.assertEquals(0f, 0f, 0f, est.getFrictionImpulse(), 0f);
+        TestUtils.assertEquals(0f, 0f, 0f, est.getLinearVelocity1(), 0f);
+        TestUtils.assertEquals(0f, 0f, 0f, est.getLinearVelocity2(), 0f);
+    }
+
+    /**
+     * Test the setters of the specified {@code CollisionEstimateResult}.
+     *
+     * @param est the settings to test (not {@code null})
+     */
+    private static void testCerSetters(CollisionEstimationResult est) {
+        est.appendContactImpulse(43f);
+        est.setAngularFrictionImpulse(61f);
+        est.setAngularVelocity1(new Vec3(8f, 1f, 4f));
+        est.setAngularVelocity2(new Vec3(3f, 6f, 2f));
+        est.setFrictionImpulse(new Vec3(5f, 9f, 11f));
+        est.setLinearVelocity1(new Vec3(12f, 21f, 14f));
+        est.setLinearVelocity2(new Vec3(13f, 16f, 12f));
+
+        Assert.assertEquals(1, est.countContactImpulses());
+        Assert.assertEquals(43f, est.getContactImpulse(0), 0f);
+        Assert.assertEquals(61f, est.getAngularFrictionImpulse(), 0f);
+        TestUtils.assertEquals(8f, 1f, 4f, est.getAngularVelocity1(), 0f);
+        TestUtils.assertEquals(3f, 6f, 2f, est.getAngularVelocity2(), 0f);
+        TestUtils.assertEquals(5f, 9f, 11f, est.getFrictionImpulse(), 0f);
+        TestUtils.assertEquals(12f, 21f, 14f, est.getLinearVelocity1(), 0f);
+        TestUtils.assertEquals(13f, 16f, 12f, est.getLinearVelocity2(), 0f);
     }
 
     /**
