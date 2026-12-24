@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2025 Stephen Gold
+Copyright (c) 2024-2026 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -26,6 +26,7 @@ SOFTWARE.
 #include "Jolt/Jolt.h"
 #include "Jolt/Physics/Constraints/PathConstraint.h"
 #include "auto/com_github_stephengold_joltjni_PathConstraint.h"
+#include "glue/glue.h"
 
 using namespace JPH;
 
@@ -148,41 +149,19 @@ JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_PathConstraint_getT
 
 /*
  * Class:     com_github_stephengold_joltjni_PathConstraint
- * Method:    getTotalLambdaRotationX
- * Signature: (J)F
+ * Method:    getTotalLambdaRotation
+ * Signature: (JLjava/nio/FloatBuffer;)V
  */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_PathConstraint_getTotalLambdaRotationX
-  (JNIEnv *, jclass, jlong constraintVa) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_PathConstraint_getTotalLambdaRotation
+  (JNIEnv *pEnv, jclass, jlong constraintVa, jobject storeFloats) {
     const PathConstraint * const pConstraint
             = reinterpret_cast<PathConstraint *> (constraintVa);
-    const float result = pConstraint->GetTotalLambdaRotation().GetX();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_PathConstraint
- * Method:    getTotalLambdaRotationY
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_PathConstraint_getTotalLambdaRotationY
-  (JNIEnv *, jclass, jlong constraintVa) {
-    const PathConstraint * const pConstraint
-            = reinterpret_cast<PathConstraint *> (constraintVa);
-    const float result = pConstraint->GetTotalLambdaRotation().GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_PathConstraint
- * Method:    getTotalLambdaRotationZ
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_PathConstraint_getTotalLambdaRotationZ
-  (JNIEnv *, jclass, jlong constraintVa) {
-    const PathConstraint * const pConstraint
-            = reinterpret_cast<PathConstraint *> (constraintVa);
-    const float result = pConstraint->GetTotalLambdaRotation().GetZ();
-    return result;
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3 result = pConstraint->GetTotalLambdaRotation();
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
 }
 
 /*

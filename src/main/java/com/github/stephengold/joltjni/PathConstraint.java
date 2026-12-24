@@ -23,6 +23,7 @@ package com.github.stephengold.joltjni;
 
 import com.github.stephengold.joltjni.enumerate.EMotorState;
 import com.github.stephengold.joltjni.readonly.ConstPathConstraintPath;
+import java.nio.FloatBuffer;
 
 /**
  * A {@code TwoBodyConstraint} that constrains motion to a path.
@@ -164,10 +165,9 @@ public class PathConstraint extends TwoBodyConstraint {
      */
     public Vec3 getTotalLambdaRotation() {
         long constraintVa = va();
-        float x = getTotalLambdaRotationX(constraintVa);
-        float y = getTotalLambdaRotationY(constraintVa);
-        float z = getTotalLambdaRotationZ(constraintVa);
-        Vec3 result = new Vec3(x, y, z);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getTotalLambdaRotation(constraintVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
 
         return result;
     }
@@ -245,11 +245,8 @@ public class PathConstraint extends TwoBodyConstraint {
 
     native private static float getTotalLambdaPositionLimits(long constraintVa);
 
-    native private static float getTotalLambdaRotationX(long constraintVa);
-
-    native private static float getTotalLambdaRotationY(long constraintVa);
-
-    native private static float getTotalLambdaRotationZ(long constraintVa);
+    native private static void getTotalLambdaRotation(
+            long constraintVa, FloatBuffer storeFloats);
 
     native private static void setMaxFrictionForce(
             long constraintVa, float maxForce);
