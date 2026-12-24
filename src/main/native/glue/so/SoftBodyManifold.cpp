@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2025 Stephen Gold
+Copyright (c) 2025-2026 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -61,92 +61,40 @@ JNIEXPORT jint JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getC
 
 /*
  * Class:     com_github_stephengold_joltjni_SoftBodyManifold
- * Method:    getLocalContactNormalX
- * Signature: (JJ)F
+ * Method:    getContactNormal
+ * Signature: (JJLjava/nio/FloatBuffer;)V
  */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getLocalContactNormalX
-  (JNIEnv *, jclass, jlong manifoldVa, jlong vertexVa) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getContactNormal
+  (JNIEnv *pEnv, jclass, jlong manifoldVa, jlong vertexVa, jobject storeFloats) {
     const SoftBodyManifold * const pManifold
             = reinterpret_cast<SoftBodyManifold *> (manifoldVa);
     const SoftBodyVertex * const pVertex
             = reinterpret_cast<SoftBodyVertex *> (vertexVa);
-    const float result = pManifold->GetContactNormal(*pVertex).GetX();
-    return result;
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3 result = pManifold->GetContactNormal(*pVertex);
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
 }
 
 /*
  * Class:     com_github_stephengold_joltjni_SoftBodyManifold
- * Method:    getLocalContactNormalY
- * Signature: (JJ)F
+ * Method:    getLocalContactPoint
+ * Signature: (JJLjava/nio/FloatBuffer;)V
  */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getLocalContactNormalY
-  (JNIEnv *, jclass, jlong manifoldVa, jlong vertexVa) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getLocalContactPoint
+  (JNIEnv *pEnv, jclass, jlong manifoldVa, jlong vertexVa, jobject storeFloats) {
     const SoftBodyManifold * const pManifold
             = reinterpret_cast<SoftBodyManifold *> (manifoldVa);
     const SoftBodyVertex * const pVertex
             = reinterpret_cast<SoftBodyVertex *> (vertexVa);
-    const float result = pManifold->GetContactNormal(*pVertex).GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_SoftBodyManifold
- * Method:    getLocalContactNormalZ
- * Signature: (JJ)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getLocalContactNormalZ
-  (JNIEnv *, jclass, jlong manifoldVa, jlong vertexVa) {
-    const SoftBodyManifold * const pManifold
-            = reinterpret_cast<SoftBodyManifold *> (manifoldVa);
-    const SoftBodyVertex * const pVertex
-            = reinterpret_cast<SoftBodyVertex *> (vertexVa);
-    const float result = pManifold->GetContactNormal(*pVertex).GetZ();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_SoftBodyManifold
- * Method:    getLocalContactPointX
- * Signature: (JJ)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getLocalContactPointX
-  (JNIEnv *, jclass, jlong manifoldVa, jlong vertexVa) {
-    const SoftBodyManifold * const pManifold
-            = reinterpret_cast<SoftBodyManifold *> (manifoldVa);
-    const SoftBodyVertex * const pVertex
-            = reinterpret_cast<SoftBodyVertex *> (vertexVa);
-    const float result = pManifold->GetLocalContactPoint(*pVertex).GetX();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_SoftBodyManifold
- * Method:    getLocalContactPointY
- * Signature: (JJ)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getLocalContactPointY
-  (JNIEnv *, jclass, jlong manifoldVa, jlong vertexVa) {
-    const SoftBodyManifold * const pManifold
-            = reinterpret_cast<SoftBodyManifold *> (manifoldVa);
-    const SoftBodyVertex * const pVertex
-            = reinterpret_cast<SoftBodyVertex *> (vertexVa);
-    const float result = pManifold->GetLocalContactPoint(*pVertex).GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_SoftBodyManifold
- * Method:    getLocalContactPointZ
- * Signature: (JJ)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_SoftBodyManifold_getLocalContactPointZ
-  (JNIEnv *, jclass, jlong manifoldVa, jlong vertexVa) {
-    const SoftBodyManifold * const pManifold
-            = reinterpret_cast<SoftBodyManifold *> (manifoldVa);
-    const SoftBodyVertex * const pVertex
-            = reinterpret_cast<SoftBodyVertex *> (vertexVa);
-    const float result = pManifold->GetLocalContactPoint(*pVertex).GetZ();
-    return result;
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3 result = pManifold->GetLocalContactPoint(*pVertex);
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
 }
 
 /*

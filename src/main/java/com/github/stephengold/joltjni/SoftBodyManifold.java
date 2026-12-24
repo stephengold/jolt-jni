@@ -23,6 +23,7 @@ package com.github.stephengold.joltjni;
 
 import com.github.stephengold.joltjni.readonly.ConstSoftBodyManifold;
 import com.github.stephengold.joltjni.readonly.ConstSoftBodyVertex;
+import java.nio.FloatBuffer;
 
 /**
  * The vertices of a soft body that are colliding with other bodies.
@@ -77,10 +78,9 @@ final public class SoftBodyManifold
     public Vec3 getContactNormal(ConstSoftBodyVertex vertex) {
         long manifoldVa = va();
         long vertexVa = vertex.targetVa();
-        float nx = getLocalContactNormalX(manifoldVa, vertexVa);
-        float ny = getLocalContactNormalY(manifoldVa, vertexVa);
-        float nz = getLocalContactNormalZ(manifoldVa, vertexVa);
-        Vec3 result = new Vec3(nx, ny, nz);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getContactNormal(manifoldVa, vertexVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
 
         return result;
     }
@@ -96,10 +96,9 @@ final public class SoftBodyManifold
     public Vec3 getLocalContactPoint(ConstSoftBodyVertex vertex) {
         long manifoldVa = va();
         long vertexVa = vertex.targetVa();
-        float x = getLocalContactPointX(manifoldVa, vertexVa);
-        float y = getLocalContactPointY(manifoldVa, vertexVa);
-        float z = getLocalContactPointZ(manifoldVa, vertexVa);
-        Vec3 result = new Vec3(x, y, z);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getLocalContactPoint(manifoldVa, vertexVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
 
         return result;
     }
@@ -176,23 +175,11 @@ final public class SoftBodyManifold
 
     native private static int getContactBodyId(long manifoldVa, long vertexVa);
 
-    native private static float getLocalContactNormalX(
-            long manifoldVa, long vertexVa);
+    native private static void getContactNormal(
+            long manifoldVa, long vertexVa, FloatBuffer storeFloats);
 
-    native private static float getLocalContactNormalY(
-            long manifoldVa, long vertexVa);
-
-    native private static float getLocalContactNormalZ(
-            long manifoldVa, long vertexVa);
-
-    native private static float getLocalContactPointX(
-            long manifoldVa, long vertexVa);
-
-    native private static float getLocalContactPointY(
-            long manifoldVa, long vertexVa);
-
-    native private static float getLocalContactPointZ(
-            long manifoldVa, long vertexVa);
+    native private static void getLocalContactPoint(
+            long manifoldVa, long vertexVa, FloatBuffer storeFloats);
 
     native private static int getNumSensorContacts(long manifoldVa);
 
