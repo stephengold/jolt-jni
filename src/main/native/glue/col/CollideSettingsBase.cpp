@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2025 Stephen Gold
+Copyright (c) 2024-2026 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -53,41 +53,19 @@ JNIEXPORT jint JNICALL Java_com_github_stephengold_joltjni_CollideSettingsBase_g
 
 /*
  * Class:     com_github_stephengold_joltjni_CollideSettingsBase
- * Method:    getActiveEdgeMovementDirectionX
- * Signature: (J)F
+ * Method:    getActiveEdgeMovementDirection
+ * Signature: (JLjava/nio/FloatBuffer;)V
  */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_CollideSettingsBase_getActiveEdgeMovementDirectionX
-  (JNIEnv *, jclass, jlong settingsVa) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_CollideSettingsBase_getActiveEdgeMovementDirection
+  (JNIEnv *pEnv, jclass, jlong settingsVa, jobject storeFloats) {
     const CollideSettingsBase * const pSettings
             = reinterpret_cast<CollideSettingsBase *> (settingsVa);
-    const float result = pSettings->mActiveEdgeMovementDirection.GetX();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_CollideSettingsBase
- * Method:    getActiveEdgeMovementDirectionY
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_CollideSettingsBase_getActiveEdgeMovementDirectionY
-  (JNIEnv *, jclass, jlong settingsVa) {
-    const CollideSettingsBase * const pSettings
-            = reinterpret_cast<CollideSettingsBase *> (settingsVa);
-    const float result = pSettings->mActiveEdgeMovementDirection.GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_CollideSettingsBase
- * Method:    getActiveEdgeMovementDirectionZ
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_CollideSettingsBase_getActiveEdgeMovementDirectionZ
-  (JNIEnv *, jclass, jlong settingsVa) {
-    const CollideSettingsBase * const pSettings
-            = reinterpret_cast<CollideSettingsBase *> (settingsVa);
-    const float result = pSettings->mActiveEdgeMovementDirection.GetZ();
-    return result;
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3& result = pSettings->mActiveEdgeMovementDirection;
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
 }
 
 /*

@@ -25,6 +25,7 @@ import com.github.stephengold.joltjni.enumerate.EActiveEdgeMode;
 import com.github.stephengold.joltjni.enumerate.ECollectFacesMode;
 import com.github.stephengold.joltjni.readonly.ConstCollideSettingsBase;
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
+import java.nio.FloatBuffer;
 
 /**
  * Configurable options for a shape-oriented collision query.
@@ -149,10 +150,9 @@ public class CollideSettingsBase
     @Override
     public Vec3 getActiveEdgeMovementDirection() {
         long settingsVa = va();
-        float dx = getActiveEdgeMovementDirectionX(settingsVa);
-        float dy = getActiveEdgeMovementDirectionY(settingsVa);
-        float dz = getActiveEdgeMovementDirectionZ(settingsVa);
-        Vec3 result = new Vec3(dx, dy, dz);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getActiveEdgeMovementDirection(settingsVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
 
         return result;
     }
@@ -206,14 +206,8 @@ public class CollideSettingsBase
 
     native private static int getActiveEdgeMode(long settingsVa);
 
-    native private static float getActiveEdgeMovementDirectionX(
-            long settingsVa);
-
-    native private static float getActiveEdgeMovementDirectionY(
-            long settingsVa);
-
-    native private static float getActiveEdgeMovementDirectionZ(
-            long settingsVa);
+    native private static void getActiveEdgeMovementDirection(
+            long settingsVa, FloatBuffer storeFloats);
 
     native private static int getCollectFacesMode(long settingsVa);
 
