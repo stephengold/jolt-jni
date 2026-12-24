@@ -48,80 +48,36 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_MotionProperties_free
 
 /*
  * Class:     com_github_stephengold_joltjni_MotionProperties
- * Method:    getAccumulatedForceX
- * Signature: (J)F
+ * Method:    getAccumulatedForce
+ * Signature: (JLjava/nio/FloatBuffer;)V
  */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_MotionProperties_getAccumulatedForceX
-  (JNIEnv *, jclass, jlong propertiesVa) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_MotionProperties_getAccumulatedForce
+  (JNIEnv *pEnv, jclass, jlong propertiesVa, jobject storeFloats) {
     const MotionProperties * const pProperties
             = reinterpret_cast<MotionProperties *> (propertiesVa);
-    const float result = pProperties->GetAccumulatedForce().GetX();
-    return result;
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3 result = pProperties->GetAccumulatedForce();
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
 }
 
 /*
  * Class:     com_github_stephengold_joltjni_MotionProperties
- * Method:    getAccumulatedForceY
- * Signature: (J)F
+ * Method:    getAccumulatedTorque
+ * Signature: (JLjava/nio/FloatBuffer;)V
  */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_MotionProperties_getAccumulatedForceY
-  (JNIEnv *, jclass, jlong propertiesVa) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_MotionProperties_getAccumulatedTorque
+  (JNIEnv *pEnv, jclass, jlong propertiesVa, jobject storeFloats) {
     const MotionProperties * const pProperties
             = reinterpret_cast<MotionProperties *> (propertiesVa);
-    const float result = pProperties->GetAccumulatedForce().GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_MotionProperties
- * Method:    getAccumulatedForceZ
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_MotionProperties_getAccumulatedForceZ
-  (JNIEnv *, jclass, jlong propertiesVa) {
-    const MotionProperties * const pProperties
-            = reinterpret_cast<MotionProperties *> (propertiesVa);
-    const float result = pProperties->GetAccumulatedForce().GetZ();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_MotionProperties
- * Method:    getAccumulatedTorqueX
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_MotionProperties_getAccumulatedTorqueX
-  (JNIEnv *, jclass, jlong propertiesVa) {
-    const MotionProperties * const pProperties
-            = reinterpret_cast<MotionProperties *> (propertiesVa);
-    const float result = pProperties->GetAccumulatedTorque().GetX();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_MotionProperties
- * Method:    getAccumulatedTorqueY
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_MotionProperties_getAccumulatedTorqueY
-  (JNIEnv *, jclass, jlong propertiesVa) {
-    const MotionProperties * const pProperties
-            = reinterpret_cast<MotionProperties *> (propertiesVa);
-    const float result = pProperties->GetAccumulatedTorque().GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_MotionProperties
- * Method:    getAccumulatedTorqueZ
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_MotionProperties_getAccumulatedTorqueZ
-  (JNIEnv *, jclass, jlong propertiesVa) {
-    const MotionProperties * const pProperties
-            = reinterpret_cast<MotionProperties *> (propertiesVa);
-    const float result = pProperties->GetAccumulatedTorque().GetZ();
-    return result;
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3 result = pProperties->GetAccumulatedTorque();
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
 }
 
 /*

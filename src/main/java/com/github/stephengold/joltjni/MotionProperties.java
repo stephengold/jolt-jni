@@ -321,10 +321,9 @@ public class MotionProperties
     @Override
     public Vec3 getAccumulatedForce() {
         long propertiesVa = va();
-        float x = getAccumulatedForceX(propertiesVa);
-        float y = getAccumulatedForceY(propertiesVa);
-        float z = getAccumulatedForceZ(propertiesVa);
-        Vec3 result = new Vec3(x, y, z);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getAccumulatedForce(propertiesVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
 
         return result;
     }
@@ -338,10 +337,9 @@ public class MotionProperties
     @Override
     public void getAccumulatedForce(Vec3 storeResult) {
         long propertiesVa = va();
-        float x = getAccumulatedForceX(propertiesVa);
-        float y = getAccumulatedForceY(propertiesVa);
-        float z = getAccumulatedForceZ(propertiesVa);
-        storeResult.set(x, y, z);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getAccumulatedForce(propertiesVa, storeFloats);
+        storeResult.set(storeFloats);
     }
 
     /**
@@ -352,10 +350,9 @@ public class MotionProperties
     @Override
     public Vec3 getAccumulatedTorque() {
         long propertiesVa = va();
-        float x = getAccumulatedTorqueX(propertiesVa);
-        float y = getAccumulatedTorqueY(propertiesVa);
-        float z = getAccumulatedTorqueZ(propertiesVa);
-        Vec3 result = new Vec3(x, y, z);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getAccumulatedTorque(propertiesVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
 
         return result;
     }
@@ -369,10 +366,9 @@ public class MotionProperties
     @Override
     public void getAccumulatedTorque(Vec3 storeResult) {
         long propertiesVa = va();
-        float x = getAccumulatedTorqueX(propertiesVa);
-        float y = getAccumulatedTorqueY(propertiesVa);
-        float z = getAccumulatedTorqueZ(propertiesVa);
-        storeResult.set(x, y, z);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getAccumulatedTorque(propertiesVa, storeFloats);
+        storeResult.set(storeFloats);
     }
 
     /**
@@ -703,17 +699,11 @@ public class MotionProperties
 
     native private static void free(long propertiesVa);
 
-    native private static float getAccumulatedForceX(long propertiesVa);
+    native private static void getAccumulatedForce(
+            long propertiesVa, FloatBuffer storeFloats);
 
-    native private static float getAccumulatedForceY(long propertiesVa);
-
-    native private static float getAccumulatedForceZ(long propertiesVa);
-
-    native private static float getAccumulatedTorqueX(long propertiesVa);
-
-    native private static float getAccumulatedTorqueY(long propertiesVa);
-
-    native private static float getAccumulatedTorqueZ(long propertiesVa);
+    native private static void getAccumulatedTorque(
+            long propertiesVa, FloatBuffer storeFloats);
 
     native private static int getAllowedDofs(long propertiesVa);
 
