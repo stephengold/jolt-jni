@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2025 Stephen Gold
+Copyright (c) 2024-2026 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +23,7 @@ package com.github.stephengold.joltjni;
 
 import com.github.stephengold.joltjni.readonly.ConstContactSettings;
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
+import java.nio.FloatBuffer;
 
 /**
  * Properties of a contact constraint that can be overridden during certain
@@ -280,10 +281,9 @@ public class ContactSettings
     @Override
     public Vec3 getRelativeAngularSurfaceVelocity() {
         long settingsVa = va();
-        float wx = getRelativeAngularSurfaceVelocityX(settingsVa);
-        float wy = getRelativeAngularSurfaceVelocityY(settingsVa);
-        float wz = getRelativeAngularSurfaceVelocityZ(settingsVa);
-        Vec3 result = new Vec3(wx, wy, wz);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getRelativeAngularSurfaceVelocity(settingsVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
 
         return result;
     }
@@ -297,10 +297,11 @@ public class ContactSettings
     @Override
     public Vec3 getRelativeLinearSurfaceVelocity() {
         long settingsVa = va();
-        float vx = getRelativeLinearSurfaceVelocityX(settingsVa);
-        float vy = getRelativeLinearSurfaceVelocityY(settingsVa);
-        float vz = getRelativeLinearSurfaceVelocityZ(settingsVa);
-        Vec3 result = new Vec3(vx, vy, vz);
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getRelativeLinearSurfaceVelocity(settingsVa, storeFloats);
+        Vec3 result = new Vec3(storeFloats);
+
+        return result;
 
         return result;
     }
@@ -325,23 +326,11 @@ public class ContactSettings
 
     native private static boolean getIsSensor(long settingsVa);
 
-    native private static float getRelativeAngularSurfaceVelocityX(
-            long settingsVa);
+    native private static void getRelativeAngularSurfaceVelocity(
+            long settingsVa, FloatBuffer storeFloats);
 
-    native private static float getRelativeAngularSurfaceVelocityY(
-            long settingsVa);
-
-    native private static float getRelativeAngularSurfaceVelocityZ(
-            long settingsVa);
-
-    native private static float getRelativeLinearSurfaceVelocityX(
-            long settingsVa);
-
-    native private static float getRelativeLinearSurfaceVelocityY(
-            long settingsVa);
-
-    native private static float getRelativeLinearSurfaceVelocityZ(
-            long settingsVa);
+    native private static void getRelativeLinearSurfaceVelocity(
+            long settingsVa, FloatBuffer storeFloats);
 
     native private static void setCombinedFriction(
             long settingsVa, float friction);

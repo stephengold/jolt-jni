@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2025 Stephen Gold
+Copyright (c) 2024-2026 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -143,80 +143,36 @@ JNIEXPORT jboolean JNICALL Java_com_github_stephengold_joltjni_ContactSettings_g
 
 /*
  * Class:     com_github_stephengold_joltjni_ContactSettings
- * Method:    getRelativeAngularSurfaceVelocityX
- * Signature: (J)F
+ * Method:    getRelativeAngularSurfaceVelocity
+ * Signature: (JLjava/nio/FloatBuffer;)V
  */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRelativeAngularSurfaceVelocityX
-  (JNIEnv *, jclass, jlong settingsVa) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRelativeAngularSurfaceVelocity
+  (JNIEnv *pEnv, jclass, jlong settingsVa, jobject storeFloats) {
     const ContactSettings * const pSettings
             = reinterpret_cast<ContactSettings *> (settingsVa);
-    const float result = pSettings->mRelativeAngularSurfaceVelocity.GetX();
-    return result;
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3& result = pSettings->mRelativeAngularSurfaceVelocity;
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
 }
 
 /*
  * Class:     com_github_stephengold_joltjni_ContactSettings
- * Method:    getRelativeAngularSurfaceVelocityY
- * Signature: (J)F
+ * Method:    getRelativeLinearSurfaceVelocity
+ * Signature: (JLjava/nio/FloatBuffer;)V
  */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRelativeAngularSurfaceVelocityY
-  (JNIEnv *, jclass, jlong settingsVa) {
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRelativeLinearSurfaceVelocity
+  (JNIEnv *pEnv, jclass, jlong settingsVa, jobject storeFloats) {
     const ContactSettings * const pSettings
             = reinterpret_cast<ContactSettings *> (settingsVa);
-    const float result = pSettings->mRelativeAngularSurfaceVelocity.GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_ContactSettings
- * Method:    getRelativeAngularSurfaceVelocityZ
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRelativeAngularSurfaceVelocityZ
-  (JNIEnv *, jclass, jlong settingsVa) {
-    const ContactSettings * const pSettings
-            = reinterpret_cast<ContactSettings *> (settingsVa);
-    const float result = pSettings->mRelativeAngularSurfaceVelocity.GetZ();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_ContactSettings
- * Method:    getRelativeLinearSurfaceVelocityX
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRelativeLinearSurfaceVelocityX
-  (JNIEnv *, jclass, jlong settingsVa) {
-    const ContactSettings * const pSettings
-            = reinterpret_cast<ContactSettings *> (settingsVa);
-    const float result = pSettings->mRelativeLinearSurfaceVelocity.GetX();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_ContactSettings
- * Method:    getRelativeLinearSurfaceVelocityY
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRelativeLinearSurfaceVelocityY
-  (JNIEnv *, jclass, jlong settingsVa) {
-    const ContactSettings * const pSettings
-            = reinterpret_cast<ContactSettings *> (settingsVa);
-    const float result = pSettings->mRelativeLinearSurfaceVelocity.GetY();
-    return result;
-}
-
-/*
- * Class:     com_github_stephengold_joltjni_ContactSettings
- * Method:    getRelativeLinearSurfaceVelocityZ
- * Signature: (J)F
- */
-JNIEXPORT jfloat JNICALL Java_com_github_stephengold_joltjni_ContactSettings_getRelativeLinearSurfaceVelocityZ
-  (JNIEnv *, jclass, jlong settingsVa) {
-    const ContactSettings * const pSettings
-            = reinterpret_cast<ContactSettings *> (settingsVa);
-    const float result = pSettings->mRelativeLinearSurfaceVelocity.GetZ();
-    return result;
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 3);
+    const Vec3& result = pSettings->mRelativeLinearSurfaceVelocity;
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
 }
 
 /*
