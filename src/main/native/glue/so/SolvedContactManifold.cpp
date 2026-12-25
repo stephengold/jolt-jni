@@ -143,18 +143,18 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SolvedContactManifold
 /*
  * Class:     com_github_stephengold_joltjni_SolvedContactManifold
  * Method:    getFrictionPoint
- * Signature: (JLjava/nio/FloatBuffer;)V
+ * Signature: (JLjava/nio/DoubleBuffer;)V
  */
 JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SolvedContactManifold_getFrictionPoint
-  (JNIEnv *pEnv, jclass, jlong manifoldVa, jobject storeFloats) {
+  (JNIEnv *pEnv, jclass, jlong manifoldVa, jobject storeDoubles) {
     const SolvedContactManifold * const pManifold
             = reinterpret_cast<SolvedContactManifold *> (manifoldVa);
-    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
-    JPH_ASSERT(capacityFloats >= 3);
-    const Vec3& result = pManifold->mFrictionPoint;
-    pFloats[0] = result.GetX();
-    pFloats[1] = result.GetY();
-    pFloats[2] = result.GetZ();
+    DIRECT_DOUBLE_BUFFER(pEnv, storeDoubles, pDoubles, capacityDoubles);
+    JPH_ASSERT(capacityDoubles >= 3);
+    const RVec3& result = pManifold->mFrictionPoint;
+    pDoubles[0] = result.GetX();
+    pDoubles[1] = result.GetY();
+    pDoubles[2] = result.GetZ();
 }
 
 /*
@@ -271,14 +271,14 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SolvedContactManifold
 /*
  * Class:     com_github_stephengold_joltjni_SolvedContactManifold
  * Method:    setFrictionPoint
- * Signature: (JFFF)V
+ * Signature: (JDDD)V
  */
 JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SolvedContactManifold_setFrictionPoint
-  (JNIEnv *, jclass, jlong manifoldVa, jfloat dx, jfloat dy, jfloat dz) {
+  (JNIEnv *, jclass, jlong manifoldVa, jdouble xx, jdouble yy, jdouble zz) {
     SolvedContactManifold * const pManifold
             = reinterpret_cast<SolvedContactManifold *> (manifoldVa);
-    const Vec3 offset(dx, dy, dz);
-    pManifold->mFrictionPoint = offset;
+    const RVec3 location(xx, yy, zz);
+    pManifold->mFrictionPoint = location;
 }
 
 /*

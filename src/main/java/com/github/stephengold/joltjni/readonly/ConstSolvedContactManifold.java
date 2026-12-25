@@ -21,6 +21,7 @@ SOFTWARE.
  */
 package com.github.stephengold.joltjni.readonly;
 
+import com.github.stephengold.joltjni.RVec3;
 import com.github.stephengold.joltjni.Vec3;
 
 /**
@@ -67,7 +68,7 @@ public interface ConstSolvedContactManifold extends ConstJoltPhysicsObject {
      *
      * @return the location vector (in system coordinates)
      */
-    Vec3 getFrictionPoint();
+    RVec3 getFrictionPoint();
 
     /**
      * Copy the total (linear) impulse applied to body 2. The manifold is

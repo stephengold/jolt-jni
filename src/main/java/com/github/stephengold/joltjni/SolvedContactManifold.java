@@ -22,7 +22,9 @@ SOFTWARE.
 package com.github.stephengold.joltjni;
 
 import com.github.stephengold.joltjni.readonly.ConstSolvedContactManifold;
+import com.github.stephengold.joltjni.readonly.RVec3Arg;
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
+import java.nio.DoubleBuffer;
 import java.nio.FloatBuffer;
 
 /**
@@ -132,12 +134,12 @@ public class SolvedContactManifold
      * @param location the desired location (in system coordinates,
      * default=(0,0,0))
      */
-    public void setFrictionPoint(Vec3Arg location) {
+    public void setFrictionPoint(RVec3Arg location) {
         long manifoldVa = va();
-        float x = location.getX();
-        float y = location.getY();
-        float z = location.getZ();
-        setFrictionPoint(manifoldVa, x, y, z);
+        double xx = location.xx();
+        double yy = location.yy();
+        double zz = location.zz();
+        setFrictionPoint(manifoldVa, xx, yy, zz);
     }
 
     /**
@@ -277,11 +279,11 @@ public class SolvedContactManifold
      * @return the location vector (in system coordinates)
      */
     @Override
-    public Vec3 getFrictionPoint() {
+    public RVec3 getFrictionPoint() {
         long manifoldVa = va();
-        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
-        getFrictionPoint(manifoldVa, storeFloats);
-        Vec3 result = new Vec3(storeFloats);
+        DoubleBuffer storeDoubles = Temporaries.doubleBuffer1.get();
+        getFrictionPoint(manifoldVa, storeDoubles);
+        RVec3 result = new RVec3(storeDoubles);
 
         return result;
     }
@@ -371,7 +373,7 @@ public class SolvedContactManifold
             long manifoldVa, FloatBuffer storeFloats);
 
     native private static void getFrictionPoint(
-            long manifoldVa, FloatBuffer storeFloats);
+            long manifoldVa, DoubleBuffer storeDoubles);
 
     native private static void getLinearImpulse(
             long manifoldVa, FloatBuffer storeFloats);
@@ -396,7 +398,7 @@ public class SolvedContactManifold
             long manifoldVa, float ix, float iy, float iz);
 
     native private static void setFrictionPoint(
-            long manifoldVa, float dx, float dy, float dz);
+            long manifoldVa, double xx, double yy, double zz);
 
     native private static void setLinearImpulse(
             long manifoldVa, float ix, float iy, float iz);
