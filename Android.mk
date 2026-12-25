@@ -297,6 +297,7 @@ $(N)/glue/so/SoftBodyManifold.cpp \
 $(N)/glue/so/SoftBodyMotionProperties.cpp \
 $(N)/glue/so/SoftBodySharedSettings.cpp \
 $(N)/glue/so/SoftBodyVertex.cpp \
+$(N)/glue/so/SolvedContactManifold.cpp \
 $(N)/glue/s/SbcsResult.cpp \
 $(N)/glue/s/ScaledShape.cpp \
 $(N)/glue/s/ScaledShapeSettings.cpp \
