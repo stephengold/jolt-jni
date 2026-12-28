@@ -1,5 +1,36 @@
 # Release log for the Jolt-JNI project
 
+## Version 8.1.0 released on TBD
+
++ Added classes:
+  + `EShapeColor`
+  + `ESoftBodyConstraintColor`
+  + `SolvedContactManifold`
+
++ Added interfaces:
+  + `ConstBodyManagerDrawSettings`
+  + `ConstSolvedContactManifold`
+
++ Added constructors:
+  + copy constructor for `CollisionEstimationResult`
+  + 3 more for `SubShapeIdPair`
+  + 2 more for `Vec4`
+
++ Added public methods:
+  + 48 methods added to `BodyManagerDrawSettings`
+  + 18 methods added to `CollisionEstimationResult`
+  + `ContactSettings.getReportContactSolved()`
+  + `ContactSettings.setReportContactSolved()`
+  + `MyString.removeSuffix()`
+  + `SubShapeIdPair.set()`
+  + 2 more signatures for `Vec4.set()`
+
++ Updated the Jolt-Physics sources/assets to 718e93a (sg261222). This changed
+  the snapshot file format.
++ Updated the Android Gradle plugin to v9.5.3 .
++ Began using the Vulkan v1.4.370.0 headers when building native libraries.
++ Began building MacOSX_ARM64 natives using Xcode v27.2.0
+
 ## Version 8.0.0 released on 20 November 2026
 
 + API changes:
