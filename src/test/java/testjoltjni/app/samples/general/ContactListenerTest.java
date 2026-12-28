@@ -40,6 +40,11 @@ class PredictedVelocity{int mBodyID;Vec3 mLinearVelocity=new Vec3(),mAngularVelo
 PredictedVelocity(int id,Vec3Arg lv,Vec3 av){mBodyID=id;mLinearVelocity.set(lv);mAngularVelocity.set(av);}}
 Mutex mPredictedVelocitiesMutex=new Mutex();
 List<PredictedVelocity> mPredictedVelocities=new ArrayList<>();
+class PredictedImpulses{RVec3 mFrictionPoint;CollisionEstimationResult mResult;
+PredictedImpulses(){mFrictionPoint=new RVec3();mResult=null;}
+PredictedImpulses(RVec3Arg pt,CollisionEstimationResult r){mFrictionPoint=new RVec3(pt);mResult=r;}}
+Mutex mPredictedImpulsesMutex=new Mutex();
+Map<SubShapeIdPair,PredictedImpulses> mPredictedImpulses=new HashMap<>();
 
 public void Initialize()
 {
@@ -168,10 +173,72 @@ public void OnContactAdded(ConstBody inBody1, ConstBody inBody2, ConstContactMan
 		mPredictedVelocities.add(new PredictedVelocity(inBody2.getId(), result.getLinearVelocity2(), result.getAngularVelocity2() ));
 		mPredictedVelocitiesMutex.unlock();
 	}
+
+	// Request a callback when the contact has been solved so we can compare the predicted impulses with the actual impulses (sensors are not solved)
+	if (!ioSettings.getIsSensor())
+	{
+		ioSettings.setReportContactSolved ( true);
+
+		mPredictedImpulsesMutex.lock();
+		mPredictedImpulses.put(new SubShapeIdPair(inBody1.getId(), inManifold.getSubShapeId1(), inBody2.getId(), inManifold.getSubShapeId2()) ,new PredictedImpulses(plus( inManifold.getBaseOffset() , result.getFrictionPoint()), result ));
+		mPredictedImpulsesMutex.unlock();
+	}
 }
 
 public void OnContactPersisted( ConstBody inBody1,  ConstBody inBody2,  ConstContactManifold inManifold, ContactSettings ioSettings)
 {
 	MakeBody5PartialSensor(inBody1, inBody2, inManifold, ioSettings);
+}
+
+public void OnContactSolved( ConstBody inBody1, ConstBody inBody2, SolvedContactManifold inManifold)
+{
+	// Find the predicted impulses
+	PredictedImpulses predicted=new PredictedImpulses();
+	{
+		mPredictedImpulsesMutex.lock();
+		SubShapeIdPair i = new SubShapeIdPair(inBody1.getId(), inManifold.getSubShapeId1(), inBody2.getId(), inManifold.getSubShapeId2());
+		if (!mPredictedImpulses.containsKey(i))
+		{
+			Trace("Unrequested OnContactSolved callback for body: %08x and body: %08x", inBody1.getId(), inBody2.getId());
+			mPredictedImpulsesMutex.unlock();
+			return;
+		}
+		//predicted = i.value();
+		mPredictedImpulses.remove(i);
+		mPredictedImpulsesMutex.unlock();
+	}
+	ConstCollisionEstimationResult result = predicted.mResult;
+
+	// Compare normal impulses
+	String impulses_str="", predicted_impulses_str="";
+	float max_diff_normal = 0.0f;
+	boolean num_points_differ = inManifold.countRelativeContactPoints() != result.countContactImpulses();
+	for (int i = 0; i < inManifold.countRelativeContactPoints(); ++i)
+	{
+		float normal_impulse = inManifold.getRelativeContactPoint(i).getW();
+		impulses_str += String.format("%f ", (double)normal_impulse);
+		if (i < result.countContactImpulses())
+		{
+			predicted_impulses_str += String.format("%f ", (double)result.getContactImpulse(i));
+			max_diff_normal = Math.max(max_diff_normal, Math.abs(normal_impulse - result.getContactImpulse(i)));
+		}
+	}
+
+	// Compare friction
+	float diff_friction = minus(inManifold.getFrictionImpulse() , result.getFrictionImpulse()).length();
+	float diff_angular_friction = Math.abs(inManifold.getAngularFrictionImpulse() - result.getAngularFrictionImpulse());
+	RVec3 friction_point = inManifold.getFrictionPoint();
+	float diff_friction_point = (float)(minus(friction_point , predicted.mFrictionPoint).length());
+
+	Trace("Solved contact between body: %08x and body: %08x, impulses: %s, friction: %s, angular friction: %f, friction point: %s",
+		inBody1.getId(), inBody2.getId(),
+		impulses_str, (inManifold.getFrictionImpulse()), (double)inManifold.getAngularFrictionImpulse(), (friction_point));
+
+	final float cTolerance = 1.0e-3f;
+	if (num_points_differ || max_diff_normal > cTolerance || diff_friction > cTolerance || diff_angular_friction > cTolerance || diff_friction_point > cTolerance)
+		Trace("Mispredicted impulses for body: %08x and body: %08x, predicted impulses: %s, predicted friction: %s, predicted angular friction: %f, predicted friction point: %s, diff_normal=%f, diff_friction=%f, diff_angular_friction=%f, diff_friction_point=%f",
+			inBody1.getId(), inBody2.getId(),
+			predicted_impulses_str, result.getFrictionImpulse(), (double)result.getAngularFrictionImpulse(), (predicted.mFrictionPoint),
+			(double)max_diff_normal, (double)diff_friction, (double)diff_angular_friction, (double)diff_friction_point);
 }
 }
