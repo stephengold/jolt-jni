@@ -23,6 +23,7 @@ package com.github.stephengold.joltjni;
 
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
 import com.github.stephengold.joltjni.readonly.Vec4Arg;
+import java.nio.FloatBuffer;
 import java.util.Objects;
 
 /**
@@ -108,6 +109,32 @@ final public class Vec4 implements Vec4Arg {
     }
 
     /**
+     * Instantiate from the specified buffer.
+     *
+     * @param buffer the desired component values (not {@code null}, unaffected,
+     * capacity&ge;4)
+     */
+    public Vec4(FloatBuffer buffer) {
+        this.x = buffer.get(0);
+        this.y = buffer.get(1);
+        this.z = buffer.get(2);
+        this.w = buffer.get(3);
+    }
+
+    /**
+     * Instantiate from the specified position in the specified buffer.
+     *
+     * @param buffer the desired component values (not {@code null}, unaffected)
+     * @param startPosition the starting position in the buffer (&ge;0)
+     */
+    public Vec4(FloatBuffer buffer, int startPosition) {
+        this.x = buffer.get(startPosition);
+        this.y = buffer.get(startPosition + 1);
+        this.z = buffer.get(startPosition + 2);
+        this.w = buffer.get(startPosition + 3);
+    }
+
+    /**
      * Instantiate from the specified 3-D vector.
      *
      * @param vec the vector to copy (not {@code null}, unaffected)
@@ -160,6 +187,33 @@ final public class Vec4 implements Vec4Arg {
         this.y = array[1];
         this.z = array[2];
         this.w = array[3];
+    }
+
+    /**
+     * Set all 4 components from the specified buffer.
+     *
+     * @param buffer the desired component values (not {@code null},
+     * capacity&ge;4, unaffected)
+     */
+    public void set(FloatBuffer buffer) {
+        this.x = buffer.get(0);
+        this.y = buffer.get(1);
+        this.z = buffer.get(2);
+        this.w = buffer.get(3);
+    }
+
+    /**
+     * Set all 4 components from the specified position in the specified buffer.
+     *
+     * @param buffer the desired component values (not {@code null},
+     * capacity&ge;startPosition+4, unaffected)
+     * @param startPosition the starting position in the buffer (&ge;0)
+     */
+    public void set(FloatBuffer buffer, int startPosition) {
+        this.x = buffer.get(startPosition);
+        this.y = buffer.get(startPosition + 1);
+        this.z = buffer.get(startPosition + 2);
+        this.w = buffer.get(startPosition + 3);
     }
 
     /**
