@@ -176,6 +176,24 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SolvedContactManifold
 
 /*
  * Class:     com_github_stephengold_joltjni_SolvedContactManifold
+ * Method:    getRelativeContactPoint
+ * Signature: (JILjava/nio/FloatBuffer;)V
+ */
+JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_SolvedContactManifold_getRelativeContactPoint
+  (JNIEnv *pEnv, jclass, jlong manifoldVa, jint index, jobject storeFloats) {
+    const SolvedContactManifold * const pManifold
+            = reinterpret_cast<SolvedContactManifold *> (manifoldVa);
+    DIRECT_FLOAT_BUFFER(pEnv, storeFloats, pFloats, capacityFloats);
+    JPH_ASSERT(capacityFloats >= 4);
+    const Vec4& result = pManifold->mRelativeContactPoints[index];
+    pFloats[0] = result.GetX();
+    pFloats[1] = result.GetY();
+    pFloats[2] = result.GetZ();
+    pFloats[3] = result.GetW();
+}
+
+/*
+ * Class:     com_github_stephengold_joltjni_SolvedContactManifold
  * Method:    getSubShapeId1
  * Signature: (J)I
  */

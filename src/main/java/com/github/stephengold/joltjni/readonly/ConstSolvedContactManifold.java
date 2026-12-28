@@ -23,6 +23,7 @@ package com.github.stephengold.joltjni.readonly;
 
 import com.github.stephengold.joltjni.RVec3;
 import com.github.stephengold.joltjni.Vec3;
+import com.github.stephengold.joltjni.Vec4;
 
 /**
  * Read-only access to a {@code SolvedContactManifold}. (native type: const
@@ -78,6 +79,17 @@ public interface ConstSolvedContactManifold extends ConstJoltPhysicsObject {
      * system coordinates)
      */
     Vec3 getLinearImpulse();
+
+    /**
+     * Copy the specified relative contact point. The manifold is unaffected.
+     *
+     * @param index which contact point to copy (&ge;0)
+     * @return a new object with XYZ containing the contact offset (in system
+     * coordinates relative to {@code mFrictionPoint}) and W containing the
+     * impulse applied to body 2 (in kilogram.meters per second along
+     * {@code mWorldSpaceNormal}, positive pushes bodies apart)
+     */
+    Vec4 getRelativeContactPoint(int index);
 
     /**
      * Return which sub-shape of body 1 formed this manifold. The manifold is

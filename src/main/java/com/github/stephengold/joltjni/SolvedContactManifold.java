@@ -306,6 +306,26 @@ public class SolvedContactManifold
     }
 
     /**
+     * Copy the specified relative contact point. The manifold is unaffected.
+     * (native attribute: mRelativeContactPoints)
+     *
+     * @param index which contact point to copy (&ge;0)
+     * @return a new object with XYZ containing the contact offset (in system
+     * coordinates relative to {@code mFrictionPoint}) and W containing the
+     * impulse applied to body 2 (in kilogram.meters per second along
+     * {@code mWorldSpaceNormal}, positive pushes bodies apart)
+     */
+    @Override
+    public Vec4 getRelativeContactPoint(int index) {
+        long manifoldVa = va();
+        FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
+        getRelativeContactPoint(manifoldVa, index, storeFloats);
+        Vec4 result = new Vec4(storeFloats);
+
+        return result;
+    }
+
+    /**
      * Return which sub-shape of body 1 formed this manifold. The manifold is
      * unaffected. (native attribute: mSubShapeID1)
      *
@@ -377,6 +397,9 @@ public class SolvedContactManifold
 
     native private static void getLinearImpulse(
             long manifoldVa, FloatBuffer storeFloats);
+
+    native private static void getRelativeContactPoint(
+            long manifoldVa, int index, FloatBuffer storeFloats);
 
     native private static int getSubShapeId1(long manifoldVa);
 
