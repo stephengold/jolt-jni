@@ -1,6 +1,6 @@
 # Release log for the Jolt-JNI project
 
-## Version 8.1.0 released on TBD
+## Version 8.1.0 released on 27 December 2026
 
 + Added classes:
   + `EShapeColor`
