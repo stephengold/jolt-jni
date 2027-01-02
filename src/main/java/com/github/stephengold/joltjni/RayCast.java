@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2026 Stephen Gold
+Copyright (c) 2024-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@ SOFTWARE.
  */
 package com.github.stephengold.joltjni;
 
+import com.github.stephengold.joltjni.readonly.ConstRayCast;
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
 import java.nio.FloatBuffer;
 
@@ -29,7 +30,7 @@ import java.nio.FloatBuffer;
  *
  * @author Stephen Gold sgold@sonic.net
  */
-public class RayCast extends JoltPhysicsObject {
+public class RayCast extends JoltPhysicsObject implements ConstRayCast {
     // *************************************************************************
     // constructors
 
@@ -69,6 +70,8 @@ public class RayCast extends JoltPhysicsObject {
     }
     // *************************************************************************
     // new methods exposed
+    // *************************************************************************
+    // ConstRayCast methods
 
     /**
      * Copy the end offset. The ray cast is unaffected. (native attribute:
@@ -76,6 +79,7 @@ public class RayCast extends JoltPhysicsObject {
      *
      * @return a new offset vector (relative to the start location)
      */
+    @Override
     public Vec3 getDirection() {
         long raycastVa = va();
         FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
@@ -91,6 +95,7 @@ public class RayCast extends JoltPhysicsObject {
      *
      * @return a new location vector
      */
+    @Override
     public Vec3 getOrigin() {
         long raycastVa = va();
         FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
@@ -107,6 +112,7 @@ public class RayCast extends JoltPhysicsObject {
      * @param fraction (0&rarr;start of ray, 1&rarr;end of ray)
      * @return a new location vector
      */
+    @Override
     public Vec3 getPointOnRay(float fraction) {
         long raycastVa = va();
         FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
