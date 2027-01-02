@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2026 Stephen Gold
+Copyright (c) 2024-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@ SOFTWARE.
  */
 package com.github.stephengold.joltjni;
 
+import com.github.stephengold.joltjni.readonly.ConstRRayCast;
 import com.github.stephengold.joltjni.readonly.RVec3Arg;
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
 import java.nio.DoubleBuffer;
@@ -31,7 +32,7 @@ import java.nio.FloatBuffer;
  *
  * @author Stephen Gold sgold@sonic.net
  */
-public class RRayCast extends JoltPhysicsObject {
+public class RRayCast extends JoltPhysicsObject implements ConstRRayCast {
     // *************************************************************************
     // constructors
 
@@ -71,6 +72,8 @@ public class RRayCast extends JoltPhysicsObject {
     }
     // *************************************************************************
     // new methods exposed
+    // *************************************************************************
+    // ConstRRayCast methods
 
     /**
      * Copy the end offset. The ray cast is unaffected. (native attribute:
@@ -78,6 +81,7 @@ public class RRayCast extends JoltPhysicsObject {
      *
      * @return a new offset vector (relative to the start location)
      */
+    @Override
     public Vec3 getDirection() {
         long raycastVa = va();
         FloatBuffer storeFloats = Temporaries.floatBuffer1.get();
@@ -93,6 +97,7 @@ public class RRayCast extends JoltPhysicsObject {
      *
      * @return a new location vector
      */
+    @Override
     public RVec3 getOrigin() {
         long raycastVa = va();
         DoubleBuffer storeDoubles = Temporaries.doubleBuffer1.get();
@@ -109,6 +114,7 @@ public class RRayCast extends JoltPhysicsObject {
      * @param fraction (0&rarr;start of ray, 1&rarr;end of ray)
      * @return a new location vector
      */
+    @Override
     public RVec3 getPointOnRay(float fraction) {
         long raycastVa = va();
         DoubleBuffer storeDoubles = Temporaries.doubleBuffer1.get();
