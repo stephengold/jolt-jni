@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2025-2026 Stephen Gold
+Copyright (c) 2025-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -121,7 +121,7 @@ public class VehicleAntiRollBar
      * Alter the stiffness of the bar. (native attribute: mStiffness)
      *
      * @param stiffness the desired spring constant (in Newtons per meter,
-     * default=1000)
+     * default=55000)
      * @return the modified settings, for chaining
      */
     public VehicleAntiRollBar setStiffness(float stiffness) {

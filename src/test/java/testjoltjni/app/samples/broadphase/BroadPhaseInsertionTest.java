@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2026 Stephen Gold
+Copyright (c) 2024-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -110,7 +110,7 @@ public void PrePhysicsUpdate( PreUpdateParams inParams)
 
 	// Raycast before update
 	AllHitRayCastBodyCollector hits_before=new AllHitRayCastBodyCollector();
-	mBroadPhase.castRay(ray, hits_before);
+	mBroadPhase.castRay(new RRayCast(ray), hits_before);
 	int num_before = (int)hits_before.getHits().size();
 	List<BroadPhaseCastResult> results_before = hits_before.getHits();
 	Trace("Before update: %d results found", num_before);
@@ -125,7 +125,7 @@ public void PrePhysicsUpdate( PreUpdateParams inParams)
 
 	// Raycast after update
 	AllHitRayCastBodyCollector hits_after=new AllHitRayCastBodyCollector();
-	mBroadPhase.castRay(ray, hits_after);
+	mBroadPhase.castRay(new RRayCast(ray), hits_after);
 	int num_after = (int)hits_after.getHits().size();
 	List<BroadPhaseCastResult> results_after = hits_after.getHits();
 	Trace("After update: %d results found", num_after);

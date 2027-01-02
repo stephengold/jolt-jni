@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2025 Stephen Gold
+Copyright (c) 2024-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -61,8 +61,8 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_BroadPhaseQuery_castR
   jlong bplFilterVa, jlong olFilterVa) {
     const BroadPhaseQuery * const pQuery
             = reinterpret_cast<BroadPhaseQuery *> (queryVa);
-    const RayCast * const pRaycast
-            = reinterpret_cast<RayCast *> (raycastVa);
+    const RRayCast * const pRaycast
+            = reinterpret_cast<RRayCast *> (raycastVa);
     RayCastBodyCollector * const pCollector
             = reinterpret_cast<RayCastBodyCollector *> (collectorVa);
     const BroadPhaseLayerFilter * const pBplFilter
@@ -115,14 +115,14 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_BroadPhaseQuery_colli
 /*
  * Class:     com_github_stephengold_joltjni_BroadPhaseQuery
  * Method:    collidePoint
- * Signature: (JFFFJJJ)V
+ * Signature: (JDDDJJJ)V
  */
 JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_BroadPhaseQuery_collidePoint
-  (JNIEnv *, jclass, jlong queryVa, jfloat px, jfloat py, jfloat pz,
+  (JNIEnv *, jclass, jlong queryVa, jdouble px, jdouble py, jdouble pz,
   jlong collectorVa, jlong bplFilterVa, jlong olFilterVa) {
     const BroadPhaseQuery * const pQuery
             = reinterpret_cast<BroadPhaseQuery *> (queryVa);
-    const Vec3 point(px, py, pz);
+    const RVec3 point(px, py, pz);
     CollideShapeBodyCollector * const pCollector
             = reinterpret_cast<CollideShapeBodyCollector *> (collectorVa);
     const BroadPhaseLayerFilter * const pBplFilter
@@ -135,14 +135,14 @@ JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_BroadPhaseQuery_colli
 /*
  * Class:     com_github_stephengold_joltjni_BroadPhaseQuery
  * Method:    collideSphere
- * Signature: (JFFFFJJJ)V
+ * Signature: (JDDDFJJJ)V
  */
 JNIEXPORT void JNICALL Java_com_github_stephengold_joltjni_BroadPhaseQuery_collideSphere
-  (JNIEnv *, jclass, jlong queryVa, jfloat cx, jfloat cy, jfloat cz,
+  (JNIEnv *, jclass, jlong queryVa, jdouble cx, jdouble cy, jdouble cz,
   jfloat radius, jlong collectorVa, jlong bplFilterVa, jlong olFilterVa) {
     const BroadPhaseQuery * const pQuery
             = reinterpret_cast<BroadPhaseQuery *> (queryVa);
-    const Vec3 center(cx, cy, cz);
+    const RVec3 center(cx, cy, cz);
     CollideShapeBodyCollector * const pCollector
             = reinterpret_cast<CollideShapeBodyCollector *> (collectorVa);
     const BroadPhaseLayerFilter * const pBplFilter

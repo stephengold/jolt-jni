@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2025-2026 Stephen Gold
+Copyright (c) 2025-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -624,7 +624,7 @@ public class Test014 {
             ConstVehicleAntiRollBar varb) {
         Assert.assertEquals(0, varb.getLeftWheel());
         Assert.assertEquals(1, varb.getRightWheel());
-        Assert.assertEquals(1_000f, varb.getStiffness(), 0f);
+        Assert.assertEquals(55_000f, varb.getStiffness(), 0f);
     }
 
     /**

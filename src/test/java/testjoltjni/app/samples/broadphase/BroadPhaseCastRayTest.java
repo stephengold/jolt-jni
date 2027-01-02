@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2025 Stephen Gold
+Copyright (c) 2024-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -67,7 +67,7 @@ public void PrePhysicsUpdate( PreUpdateParams inParams)
 
 	// Raycast before update
 	AllHitRayCastBodyCollector collector=new AllHitRayCastBodyCollector();
-	mBroadPhase.castRay(ray, collector);
+	mBroadPhase.castRay(new RRayCast(ray), collector);
 	int num_hits = (int)collector.getHits().size();
 	List<BroadPhaseCastResult> results = collector.getHits();
 

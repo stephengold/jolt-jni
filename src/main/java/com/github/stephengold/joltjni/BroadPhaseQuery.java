@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024-2026 Stephen Gold
+Copyright (c) 2024-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -24,7 +24,8 @@ package com.github.stephengold.joltjni;
 import com.github.stephengold.joltjni.readonly.ConstAaBox;
 import com.github.stephengold.joltjni.readonly.ConstBroadPhaseQuery;
 import com.github.stephengold.joltjni.readonly.ConstOrientedBox;
-import com.github.stephengold.joltjni.readonly.Vec3Arg;
+import com.github.stephengold.joltjni.readonly.ConstRRayCast;
+import com.github.stephengold.joltjni.readonly.RVec3Arg;
 
 /**
  * Interface for crude collision detection against the bounding boxes in a
@@ -124,7 +125,8 @@ public class BroadPhaseQuery
      * @param collector the hit collector to use (not {@code null})
      */
     @Override
-    public void castRay(RayCast raycast, RayCastBodyCollector collector) {
+    public void castRay(
+            ConstRRayCast raycast, RayCastBodyCollector collector) {
         castRay(raycast, collector, new BroadPhaseLayerFilter());
     }
 
@@ -137,7 +139,7 @@ public class BroadPhaseQuery
      * unaffected)
      */
     @Override
-    public void castRay(RayCast raycast, RayCastBodyCollector collector,
+    public void castRay(ConstRRayCast raycast, RayCastBodyCollector collector,
             BroadPhaseLayerFilter bplFilter) {
         castRay(raycast, collector, bplFilter, new ObjectLayerFilter());
     }
@@ -153,10 +155,10 @@ public class BroadPhaseQuery
      * unaffected)
      */
     @Override
-    public void castRay(RayCast raycast, RayCastBodyCollector collector,
+    public void castRay(ConstRRayCast raycast, RayCastBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter) {
         long queryVa = va();
-        long raycastVa = raycast.va();
+        long raycastVa = raycast.targetVa();
         long collectorVa = collector.va();
         long bplFilterVa = bplFilter.va();
         long olFilterVa = olFilter.va();
@@ -273,7 +275,7 @@ public class BroadPhaseQuery
      * unaffected)
      */
     @Override
-    public void collidePoint(float pointX, float pointY, float pointZ,
+    public void collidePoint(double pointX, double pointY, double pointZ,
             CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter) {
         collidePoint(pointX, pointY, pointZ, collector, bplFilter,
@@ -293,7 +295,7 @@ public class BroadPhaseQuery
      * unaffected)
      */
     @Override
-    public void collidePoint(float pointX, float pointY, float pointZ,
+    public void collidePoint(double pointX, double pointY, double pointZ,
             CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter) {
         long queryVa = va();
@@ -312,7 +314,7 @@ public class BroadPhaseQuery
      */
     @Override
     public void collidePoint(
-            Vec3Arg point, CollideShapeBodyCollector collector) {
+            RVec3Arg point, CollideShapeBodyCollector collector) {
         collidePoint(point, collector, new BroadPhaseLayerFilter());
     }
 
@@ -325,7 +327,8 @@ public class BroadPhaseQuery
      * unaffected)
      */
     @Override
-    public void collidePoint(Vec3Arg point, CollideShapeBodyCollector collector,
+    public void collidePoint(
+            RVec3Arg point, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter) {
         collidePoint(point, collector, bplFilter, new ObjectLayerFilter());
     }
@@ -341,12 +344,13 @@ public class BroadPhaseQuery
      * unaffected)
      */
     @Override
-    public void collidePoint(Vec3Arg point, CollideShapeBodyCollector collector,
+    public void collidePoint(
+            RVec3Arg point, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter) {
         long queryVa = va();
-        float pointX = point.getX();
-        float pointY = point.getY();
-        float pointZ = point.getZ();
+        double pointX = point.xx();
+        double pointY = point.yy();
+        double pointZ = point.zz();
         long collectorVa = collector.va();
         long bplFilterVa = bplFilter.va();
         long olFilterVa = olFilter.va();
@@ -364,7 +368,7 @@ public class BroadPhaseQuery
      * @param collector the hit collector to use (not {@code null})
      */
     @Override
-    public void collideSphere(float centerX, float centerY, float centerZ,
+    public void collideSphere(double centerX, double centerY, double centerZ,
             float radius, CollideShapeBodyCollector collector) {
         collideSphere(centerX, centerY, centerZ, radius, collector,
                 new BroadPhaseLayerFilter());
@@ -382,7 +386,7 @@ public class BroadPhaseQuery
      * unaffected)
      */
     @Override
-    public void collideSphere(float centerX, float centerY, float centerZ,
+    public void collideSphere(double centerX, double centerY, double centerZ,
             float radius, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter) {
         collideSphere(centerX, centerY, centerZ, radius, collector, bplFilter,
@@ -403,7 +407,7 @@ public class BroadPhaseQuery
      * unaffected)
      */
     @Override
-    public void collideSphere(float centerX, float centerY, float centerZ,
+    public void collideSphere(double centerX, double centerY, double centerZ,
             float radius, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter) {
         long queryVa = va();
@@ -423,8 +427,8 @@ public class BroadPhaseQuery
      * @param collector the hit collector to use (not {@code null})
      */
     @Override
-    public void collideSphere(
-            Vec3Arg center, float radius, CollideShapeBodyCollector collector) {
+    public void collideSphere(RVec3Arg center, float radius,
+            CollideShapeBodyCollector collector) {
         collideSphere(center, radius, collector, new BroadPhaseLayerFilter());
     }
 
@@ -440,7 +444,7 @@ public class BroadPhaseQuery
      */
     @Override
     public void collideSphere(
-            Vec3Arg center, float radius, CollideShapeBodyCollector collector,
+            RVec3Arg center, float radius, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter) {
         collideSphere(
                 center, radius, collector, bplFilter, new ObjectLayerFilter());
@@ -460,12 +464,12 @@ public class BroadPhaseQuery
      */
     @Override
     public void collideSphere(
-            Vec3Arg center, float radius, CollideShapeBodyCollector collector,
+            RVec3Arg center, float radius, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter) {
         long queryVa = va();
-        float centerX = center.getX();
-        float centerY = center.getY();
-        float centerZ = center.getZ();
+        double centerX = center.xx();
+        double centerY = center.yy();
+        double centerZ = center.zz();
         long collectorVa = collector.va();
         long bplFilterVa = bplFilter.va();
         long olFilterVa = olFilter.va();
@@ -501,12 +505,12 @@ public class BroadPhaseQuery
     native private static void collideOrientedBox(long queryVa, long boxVa,
             long collectorVa, long bplFilterVa, long olFilterVa);
 
-    native private static void collidePoint(long queryVa, float pointX,
-            float pointY, float pointZ, long collectorVa, long bplFilterVa,
+    native private static void collidePoint(long queryVa, double pointX,
+            double pointY, double pointZ, long collectorVa, long bplFilterVa,
             long olFilterVa);
 
-    native private static void collideSphere(long queryVa, float centerX,
-            float centerY, float centerZ, float radius, long collectorVa,
+    native private static void collideSphere(long queryVa, double centerX,
+            double centerY, double centerZ, float radius, long collectorVa,
             long bplFilterVa, long olFilterVa);
 
     native private static void free(long queryVa);

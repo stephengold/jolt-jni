@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2025-2026 Stephen Gold
+Copyright (c) 2025-2027 Stephen Gold
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -26,7 +26,6 @@ import com.github.stephengold.joltjni.BroadPhaseLayerFilter;
 import com.github.stephengold.joltjni.CastShapeBodyCollector;
 import com.github.stephengold.joltjni.CollideShapeBodyCollector;
 import com.github.stephengold.joltjni.ObjectLayerFilter;
-import com.github.stephengold.joltjni.RayCast;
 import com.github.stephengold.joltjni.RayCastBodyCollector;
 
 /**
@@ -74,7 +73,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param raycast the test ray (not {@code null}, unaffected)
      * @param collector the hit collector to use (not {@code null})
      */
-    void castRay(RayCast raycast, RayCastBodyCollector collector);
+    void castRay(ConstRRayCast raycast, RayCastBodyCollector collector);
 
     /**
      * Cast a ray and collect the resulting hits.
@@ -84,7 +83,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param bplFilter the broadphase-layer filter to apply (not {@code null},
      * unaffected)
      */
-    void castRay(RayCast raycast, RayCastBodyCollector collector,
+    void castRay(ConstRRayCast raycast, RayCastBodyCollector collector,
             BroadPhaseLayerFilter bplFilter);
 
     /**
@@ -97,7 +96,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param olFilter the object-layer filter to apply (not {@code null},
      * unaffected)
      */
-    void castRay(RayCast raycast, RayCastBodyCollector collector,
+    void castRay(ConstRRayCast raycast, RayCastBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter);
 
     /**
@@ -177,7 +176,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param bplFilter the broadphase-layer filter to apply (not {@code null},
      * unaffected)
      */
-    void collidePoint(float pointX, float pointY, float pointZ,
+    void collidePoint(double pointX, double pointY, double pointZ,
             CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter);
 
@@ -193,7 +192,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param olFilter the object-layer filter to apply (not {@code null},
      * unaffected)
      */
-    void collidePoint(float pointX, float pointY, float pointZ,
+    void collidePoint(double pointX, double pointY, double pointZ,
             CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter);
 
@@ -203,7 +202,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param point the location to test (not {@code null}, unaffected)
      * @param collector the hit collector to use (not {@code null})
      */
-    void collidePoint(Vec3Arg point, CollideShapeBodyCollector collector);
+    void collidePoint(RVec3Arg point, CollideShapeBodyCollector collector);
 
     /**
      * Collect bodies whose bounding boxes intersect the specified point.
@@ -213,7 +212,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param bplFilter the broadphase-layer filter to apply (not {@code null},
      * unaffected)
      */
-    void collidePoint(Vec3Arg point, CollideShapeBodyCollector collector,
+    void collidePoint(RVec3Arg point, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter);
 
     /**
@@ -226,7 +225,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param olFilter the object-layer filter to apply (not {@code null},
      * unaffected)
      */
-    void collidePoint(Vec3Arg point, CollideShapeBodyCollector collector,
+    void collidePoint(RVec3Arg point, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter);
 
     /**
@@ -238,7 +237,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param radius the radius of the test sphere
      * @param collector the hit collector to use (not {@code null})
      */
-    void collideSphere(float centerX, float centerY, float centerZ,
+    void collideSphere(double centerX, double centerY, double centerZ,
             float radius, CollideShapeBodyCollector collector);
 
     /**
@@ -252,7 +251,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param bplFilter the broadphase-layer filter to apply (not {@code null},
      * unaffected)
      */
-    void collideSphere(float centerX, float centerY, float centerZ,
+    void collideSphere(double centerX, double centerY, double centerZ,
             float radius, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter);
 
@@ -269,7 +268,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param olFilter the object-layer filter to apply (not {@code null},
      * unaffected)
      */
-    void collideSphere(float centerX, float centerY, float centerZ,
+    void collideSphere(double centerX, double centerY, double centerZ,
             float radius, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter);
 
@@ -282,7 +281,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * @param collector the hit collector to use (not {@code null})
      */
     void collideSphere(
-            Vec3Arg center, float radius, CollideShapeBodyCollector collector);
+            RVec3Arg center, float radius, CollideShapeBodyCollector collector);
 
     /**
      * Collect bodies whose bounding boxes intersect the specified test sphere.
@@ -295,7 +294,7 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * unaffected)
      */
     void collideSphere(
-            Vec3Arg center, float radius, CollideShapeBodyCollector collector,
+            RVec3Arg center, float radius, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter);
 
     /**
@@ -311,6 +310,6 @@ public interface ConstBroadPhaseQuery extends ConstJoltPhysicsObject {
      * unaffected)
      */
     void collideSphere(
-            Vec3Arg center, float radius, CollideShapeBodyCollector collector,
+            RVec3Arg center, float radius, CollideShapeBodyCollector collector,
             BroadPhaseLayerFilter bplFilter, ObjectLayerFilter olFilter);
 }

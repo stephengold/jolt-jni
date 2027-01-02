@@ -22,6 +22,7 @@ SOFTWARE.
 package com.github.stephengold.joltjni;
 
 import com.github.stephengold.joltjni.readonly.ConstRRayCast;
+import com.github.stephengold.joltjni.readonly.ConstRayCast;
 import com.github.stephengold.joltjni.readonly.RVec3Arg;
 import com.github.stephengold.joltjni.readonly.Vec3Arg;
 import java.nio.DoubleBuffer;
@@ -35,6 +36,17 @@ import java.nio.FloatBuffer;
 public class RRayCast extends JoltPhysicsObject implements ConstRRayCast {
     // *************************************************************************
     // constructors
+
+    /**
+     * Instantiate by converting the specified single-precision ray cast.
+     *
+     * @param original the ray case to convert (not {@code null}, unaffected)
+     */
+    public RRayCast(ConstRayCast original) {
+        long originalVa = original.targetVa();
+        long copyVa = createFromSinglePrecision(originalVa);
+        setVirtualAddress(copyVa, () -> free(copyVa));
+    }
 
     /**
      * Instantiate a ray cast with the specified endpoints.
@@ -125,6 +137,8 @@ public class RRayCast extends JoltPhysicsObject implements ConstRRayCast {
     }
     // *************************************************************************
     // native private methods
+
+    native private static long createFromSinglePrecision(long originalVa);
 
     native private static long createRRayCast(
             double xx, double yy, double zz, float dx, float dy, float dz);
